@@ -267,4 +267,12 @@ export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
   "How to book": "Paano mag-book",
   "Send a camp request. The team replies with dates, availability and the final price. Sending a request does not confirm a place.":
     "Magpadala ng camp request. Sasagot ang team tungkol sa petsa, availability at huling presyo. Hindi pa kumpirmadong puwesto ang pagpapadala ng request.",
+  // ---------- /visit/camps: Why BaseCamp band (9 Dec 2026) ----------
+  "Come for the training. Stay for the place.": "Pumunta para sa training. Manatili para sa lugar.",
+  "Train and recover in one place.": "Mag-train at mag-recover sa iisang lugar.",
+  "Two indoor training rooms, a 673 m² outdoor zone, and a sauna and ice bath from the day we open.": "Dalawang indoor training room, 673 m² na outdoor zone, at sauna at ice bath mula sa araw ng pagbubukas.",
+  "Land and train the same day.": "Lumapag at mag-train sa parehong araw.",
+  "Naga Airport is about 3 km away: around 15 minutes from the plane to the gym floor.": "Mga 3 km lang ang Naga Airport: mga 15 minuto mula eroplano hanggang gym floor.",
+  "Stay a weekend or a week.": "Isang weekend o isang linggo.",
+  "Day passes, weekly passes and camp packages, so the visit fits the time you have.": "Day pass, weekly pass at camp packages, para tugma ang bisita sa oras na mayroon ka.",
 };

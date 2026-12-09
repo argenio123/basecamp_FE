@@ -16,6 +16,7 @@ import { PROPOSED_CAMPS } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
 import MembersOnly from "@/components/members/MembersOnly";
+import CampWhyBand from "@/components/visit/CampWhyBand";
 
 // Metadata from the static visit copy in the page's language (getData; /fil/visit/camps reuses this page, src/i18n/README.md).
 export async function generateMetadata(): Promise<Metadata> {
@@ -70,6 +71,9 @@ export default async function CampsPage() {
       {/* Day-by-day plan for each camp (proposed, 4 Dec 2026). */}
       <CampPlans />
       </MembersOnly>
+
+      {/* Why BaseCamp: a signal band that separates the members-only panel from the dark camp benefits below. */}
+      <CampWhyBand />
 
       {/* Same layout as "How a session runs" on class pages: sticky photo left, benefits scroll right. */}
       <section className="section pr-dev-steps" id="camps" aria-labelledby="vc-camps-title">

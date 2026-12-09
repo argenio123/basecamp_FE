@@ -228,3 +228,25 @@ html main .vc-journey-track li:hover h3 { color: var(--signal); }
 .vt-sources summary { cursor: pointer; font-weight: 600; }
 .vt-sources ul { display: grid; gap: 6px; margin: 10px 0 0; padding-left: 18px; }
 .vt-sources a { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+
+/* Why BaseCamp band on /visit/camps (9 Dec 2026, CampWhyBand.tsx): full-width olive green with white text and signal
+   accents, between the dark members-only panel and the dark camp benefits. Headline left; three numbered reasons right. */
+.cw-band { padding-block: clamp(56px, 7vw, 104px); background: var(--olive); color: var(--white); }
+.cw-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.cw-eyebrow { margin: 0 0 14px; color: var(--signal); font: 400 12px/1.3 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
+html main .cw-head h2 { margin: 0; color: var(--white); font: 400 clamp(36px, 4.6vw, 68px)/.92 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
+.cw-reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--signal); }
+.cw-reasons li { display: grid; align-content: start; gap: 10px; padding: 22px 22px 6px 0; min-width: 0; }
+.cw-reasons li + li { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.28); }
+.cw-num { color: var(--signal); font: 400 13px/1 var(--font-geist-mono), monospace; letter-spacing: .14em; }
+html main .cw-reasons h3 { margin: 0; color: var(--white); font: 400 clamp(19px, 1.6vw, 24px)/1.05 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+.cw-reasons p { margin: 0; color: var(--white); font-size: 15px; line-height: 1.55; }
+@media (max-width: 1000px) {
+  .cw-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .cw-reasons { grid-template-columns: minmax(0, 1fr); }
+  .cw-reasons li, .cw-reasons li + li { padding: 18px 0; border-left: 0; }
+  .cw-reasons li + li { border-top: 1px solid rgba(255,255,255,.28); }
+}
