@@ -334,6 +334,11 @@ const en = {
     signup: "Create a free account",
     previewTitle: "What members see",
     lock: "Members",
+    benefitsTitle: "Why log in",
+    benefitsPrices: ["Every price: class packs, passes, yoga, recovery and camps.", "The price per day for your length of stay.", "Camp packages side by side, with what each includes."],
+    benefitsTimetable: ["Every class in the week, with its time, level and places.", "What is on now and next, and every session four weeks ahead.", "Filters by class type to plan your week."],
+    benefitsEvents: ["Dates, start times and entry for every race and event.", "The format, level and places of each race.", "Sign up for a race in a minute."],
+    benefitsCommon: ["Your bookings, payments and activity in one account.", "Free to create, and your language and settings are kept."],
   },
   footer: {
     region: "Site footer",
@@ -730,6 +735,11 @@ const fil: UiDict = {
     signup: "Gumawa ng libreng account",
     previewTitle: "Makikita ng members",
     lock: "Members",
+    benefitsTitle: "Bakit mag-log in",
+    benefitsPrices: ["Lahat ng presyo: class packs, passes, yoga, recovery at camps.", "Ang presyo kada araw para sa haba ng stay mo.", "Magkakatabing camp packages, kasama ang laman ng bawat isa."],
+    benefitsTimetable: ["Lahat ng klase sa linggo, kasama ang oras, level at bakanteng puwesto.", "Ano ang nagaganap ngayon at susunod, at bawat session hanggang apat na linggo.", "Filter ayon sa uri ng klase para maplano ang linggo mo."],
+    benefitsEvents: ["Petsa, oras ng simula at bayad sa entry ng bawat race at event.", "Ang format, level at puwesto ng bawat race.", "Mag-sign up sa race sa loob ng isang minuto."],
+    benefitsCommon: ["Ang bookings, bayad at activity mo sa iisang account.", "Libreng gawin, at nakatabi ang wika at settings mo."],
   },
   footer: {
     region: "Footer ng site",

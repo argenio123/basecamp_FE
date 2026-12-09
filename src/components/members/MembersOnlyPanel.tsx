@@ -11,8 +11,8 @@ export type MembersOnlyPreview = { title: string; detail?: string };
 
 /**
  * What a logged-out visitor sees in place of members-only content (MembersOnly.tsx). Not a bare "log in" box
- * (owner, 9 Dec 2026): on the left why and how to log in, on the right what the section holds, by name, with every
- * price masked ("Php ••••") or the row marked "Members". Log in and Create a free account both return to this page.
+ * (owner, 9 Dec 2026): on the left why to log in (this section's benefits, then every account's) and how, on the
+ * right what the section holds, by name, with every price masked ("Php ••••") or the row marked "Members". Log in and Create a free account both return to this page.
  * `compact` is one line, for a single answer or a price inside a larger section.
  */
 export default function MembersOnlyPanel({ kind, compact = false, preview = [] }: { kind: MembersOnlyKind; compact?: boolean; preview?: readonly MembersOnlyPreview[] }) {
@@ -32,6 +32,8 @@ export default function MembersOnlyPanel({ kind, compact = false, preview = [] }
   }
   const title = { prices: ui.pricesTitle, timetable: ui.timetableTitle, events: ui.eventsTitle }[kind];
   const body = { prices: ui.pricesBody, timetable: ui.timetableBody, events: ui.eventsBody }[kind];
+  // Why log in (owner, 9 Dec 2026): what this section gives a member, then what every account gives.
+  const benefits = [...{ prices: ui.benefitsPrices, timetable: ui.benefitsTimetable, events: ui.benefitsEvents }[kind], ...ui.benefitsCommon];
   return (
     <section className="section mo-section" aria-labelledby={`mo-${kind}-title`}>
       <div className="shell">
@@ -40,6 +42,10 @@ export default function MembersOnlyPanel({ kind, compact = false, preview = [] }
             <p className="mo-eyebrow">{ui.eyebrow}</p>
             <h2 id={`mo-${kind}-title`}>{title}</h2>
             <p className="mo-body">{body}</p>
+            <div className="mo-benefits">
+              <p className="mo-preview-title">{ui.benefitsTitle}</p>
+              <ul>{benefits.map((b) => <li key={b}>{b}</li>)}</ul>
+            </div>
             <div className="mo-actions">
               <Link href={login} className="mo-login">{ui.login} <span aria-hidden="true">→</span></Link>
               <Link href={signup} className="mo-signup">{ui.signup}</Link>
