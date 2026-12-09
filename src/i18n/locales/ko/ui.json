@@ -891,5 +891,15 @@
  "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "모든 스테이션 클래스의 세 가지 레벨별 예시 주간은 회원에게 표시됩니다. 계정 만들기는 무료입니다.",
  "A sample week for this class at Starter, Regular and Race prep level.": "입문, 레귤러, 레이스 준비 레벨별 이 클래스의 예시 주간.",
  "Which days to train, rest and recover around the class.": "클래스 전후로 언제 훈련하고, 쉬고, 회복할지.",
- "The strength, cardio and mobility work that supports this station.": "이 스테이션을 뒷받침하는 근력, 유산소, 모빌리티 운동."
+ "The strength, cardio and mobility work that supports this station.": "이 스테이션을 뒷받침하는 근력, 유산소, 모빌리티 운동.",
+ "Add to calendar: {session}": "캘린더에 추가: {session}",
+ "Google Calendar": "Google 캘린더",
+ "Outlook.com": "Outlook.com",
+ "Apple or other (.ics file)": "Apple 또는 기타 (.ics 파일)",
+ "Request to book": "예약 요청",
+ "Any level": "모든 레벨",
+ "Zone": "구역",
+ "Any zone": "모든 구역",
+ "{n} of {total} weekly sessions match": "주간 세션 {total}개 중 {n}개 일치",
+ "Clear filters": "필터 지우기"
 }

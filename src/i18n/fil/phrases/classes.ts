@@ -52,12 +52,7 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   "Length": "Haba",
   "Level": "Level",
   "Intensity": "Intensity",
-  // ---------- Class pages: movement guide and sample week (src/app/classes/styles/[slug]/page.tsx) ----------
-  "Movement guide": "Gabay sa galaw",
-  "{name}, step by step": "{name}, hakbang-hakbang",
-  "Four steps to a clean rep. The movement standard for each session is confirmed in class.":
-    "Apat na hakbang para sa malinis na rep. Kinukumpirma sa klase ang movement standard ng bawat session.",
-  "Watch for": "Bantayan",
+  // ---------- Class pages: sample week (src/app/classes/styles/[slug]/page.tsx) ----------
   "Weekly training plan": "Lingguhang training plan",
   "A sample week around {name}": "Halimbawang linggo kasama ang {name}",
   "Pick your level to see how this class fits a week of training. Adjust it to how you feel, and ease off when you are sore or new to training.":

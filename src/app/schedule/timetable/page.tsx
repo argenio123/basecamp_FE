@@ -29,10 +29,27 @@ export default async function TimetablePage() {
   // Weekday names, session categories and the caption for the client timetable, in the page's language.
   const { SLOT_CATEGORY_LABEL, TIMETABLE_CAPTION, WEEKDAY_LABEL } = getData("programs-static");
 
-  // Each session carries its programme's zone and level (no coach is published yet: cards show "Coach TBA").
+  // Each session carries the room it runs in and its programme's level (no coach is published yet: cards show
+  // "Coach TBA"). Rooms match the facility floor plan: SkiErg and rowing sit on the gym's cardio line, the sleds
+  // and the open floor in the CrossFit-style area (CLASS_SPACE in src/data/workout-details.ts). Zone and level
+  // also drive the timetable's Level / Zone filters.
+  const { ROOMS } = getData("facilities");
+  const zoneOf = (slot: (typeof s.timetable)[number], programme: (typeof c.programmes.programmes)[number] | undefined) => {
+    switch (programme?.slug) {
+      case "crossfit-group":
+      case "foundations":
+        return ROOMS.crossfit.title;
+      case "hyrox":
+        return /SkiErg/i.test(slot.title) ? ROOMS.gym.title : ROOMS.crossfit.title;
+      case "commercial-gym":
+        return ROOMS.gym.title;
+      default:
+        return (programme?.spaces.find((sp) => sp.anchor === "running-loop") ?? programme?.spaces[0])?.label;
+    }
+  };
   const entries: TimetableEntry[] = s.timetable.map((slot) => {
     const programme = c.programmes.programmes.find((p) => p.slug === slot.programmeSlug);
-    return { ...slot, zone: programme?.spaces[0]?.label, level: programme?.level.split(":")[0] };
+    return { ...slot, zone: zoneOf(slot, programme), level: programme?.level.split(":")[0] };
   });
 
   return (

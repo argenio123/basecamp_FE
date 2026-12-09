@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import type { PlanKind } from "@/data/workout-details";
-import "@/styles/movement-guide.css";
+import "@/styles/class-plan.css";
 
 export type WeeklyPlanLevel = { id: string; label: string; summary: string; days: { day: string; kind: PlanKind; kindLabel: string; title: string; detail: string }[] };
 

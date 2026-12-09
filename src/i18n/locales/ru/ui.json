@@ -891,5 +891,15 @@
  "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "Пример недели для каждого занятия на станции, на трёх уровнях, доступен участникам: создать аккаунт бесплатно.",
  "A sample week for this class at Starter, Regular and Race prep level.": "Пример недели для этого занятия на уровнях «Начальный», «Регулярный» и «Подготовка к старту».",
  "Which days to train, rest and recover around the class.": "В какие дни тренироваться, отдыхать и восстанавливаться вокруг занятия.",
- "The strength, cardio and mobility work that supports this station.": "Силовая, кардио- и мобильная работа, которая поддерживает эту станцию."
+ "The strength, cardio and mobility work that supports this station.": "Силовая, кардио- и мобильная работа, которая поддерживает эту станцию.",
+ "Add to calendar: {session}": "Добавить в календарь: {session}",
+ "Google Calendar": "Google Календарь",
+ "Outlook.com": "Outlook.com",
+ "Apple or other (.ics file)": "Apple или другой (файл .ics)",
+ "Request to book": "Запросить запись",
+ "Any level": "Любой уровень",
+ "Zone": "Зона",
+ "Any zone": "Любая зона",
+ "{n} of {total} weekly sessions match": "Подходит {n} из {total} занятий в неделю",
+ "Clear filters": "Сбросить фильтры"
 }

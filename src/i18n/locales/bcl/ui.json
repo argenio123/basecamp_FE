@@ -891,5 +891,15 @@
  "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "An halimbawang semana kan lambang station class, sa tolong level, nahihiling kan mga member: libre an paggibo nin account.",
  "A sample week for this class at Starter, Regular and Race prep level.": "Halimbawang semana para sa klaseng ini sa Starter, Regular asin Race prep na level.",
  "Which days to train, rest and recover around the class.": "Arin na mga aldaw magtrain, magpahingalo asin mag-recover palibot kan klase.",
- "The strength, cardio and mobility work that supports this station.": "An strength, cardio asin mobility na nagsusuportar sa station na ini."
+ "The strength, cardio and mobility work that supports this station.": "An strength, cardio asin mobility na nagsusuportar sa station na ini.",
+ "Add to calendar: {session}": "Idagdag sa calendar: {session}",
+ "Google Calendar": "Google Calendar",
+ "Outlook.com": "Outlook.com",
+ "Apple or other (.ics file)": "Apple o iba pa (.ics file)",
+ "Request to book": "Mag-request nin booking",
+ "Any level": "Arin man na level",
+ "Zone": "Zone",
+ "Any zone": "Arin man na zone",
+ "{n} of {total} weekly sessions match": "{n} sa {total} na session kada semana an angay",
+ "Clear filters": "I-clear an mga filter"
 }

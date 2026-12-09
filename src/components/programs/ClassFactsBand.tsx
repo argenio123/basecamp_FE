@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ImageLabel } from "@/components/ui/AiImageLabel";
 import { imageKind, labelledImageAlt } from "@/components/ui/ai-image";
 import { getLocale, localHref, t } from "@/i18n/server";
-import "@/styles/movement-guide.css";
+import "@/styles/class-plan.css";
 
 /**
  * Class page: a light "at a glance" band between the weekly plan (or, logged out, its dark log-in panel) and the dark
  * "Ask about" band, so the two dark sections never run together. Where the class runs in the approved design: the
  * room (with its interior render and a link to the floor plan), the station's planned kit, changing rooms and
- * recovery. Styles: pr-facts-* in movement-guide.css.
+ * recovery. Styles: pr-facts-* in class-plan.css.
  */
 export default function ClassFactsBand({ station, room, floor, kit, changing, after }: {
   station: string; floor: string; kit: string; changing: string; after: string;

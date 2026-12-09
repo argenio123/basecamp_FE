@@ -1,25 +1,5 @@
-/* Class pages: the illustrated movement guide (MovementGuide.tsx, pr-move-*) and the sample week (WeeklyPlan.tsx,
-   pr-week-*). Both sit on white between the ink "How a session runs" band, the bone "Session focus" band and the ink
-   "Ask about" band, so the page keeps alternating. */
-
-/* ---------- Movement guide ---------- */
-.pr-move { background: var(--white); color: var(--ink); }
-.pr-move-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 0 56px; margin-bottom: clamp(32px, 4vw, 56px); }
-.pr-move-head .pr-dev-label { grid-column: 1 / -1; }
-.pr-move-head h2 { margin: 0; }
-.pr-move-intro { margin: 0; color: var(--graphite); font-size: 17px; line-height: 1.55; }
-.pr-move-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin: 0; padding: 0; list-style: none; counter-reset: move; }
-.pr-move-step { min-width: 0; }
-.pr-move-art { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--bone); }
-.pr-move-figure { display: block; width: 100%; height: 100%; }
-.pr-move-num { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 999px; color: var(--signal); background: var(--ink); font: 700 12px/1 var(--font-geist-mono), monospace; letter-spacing: .06em; }
-.pr-move-step h3 { margin: 18px 0 6px; font-size: 21px; font-weight: 650; line-height: 1.15; letter-spacing: -.015em; }
-.pr-move-step p { margin: 0; color: var(--graphite); font-size: 15.5px; line-height: 1.5; }
-.pr-move-watch { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 40px; margin-top: clamp(32px, 4vw, 48px); padding: 22px 26px; border-left: 4px solid var(--signal); background: var(--bone); }
-.pr-move-watch h3 { margin: 0; font: 400 12px/1.6 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--olive); }
-.pr-move-watch ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.pr-move-watch li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.5; }
-.pr-move-watch li::before { content: "×"; position: absolute; left: 0; top: -1px; color: var(--ink); font-weight: 700; font-size: 18px; }
+/* Class pages: the members-only sample week (WeeklyPlan.tsx, pr-week-*) on white, and the bone "Where you'll train"
+   band (ClassFactsBand.tsx, pr-facts-*) that separates the ink sections around it. */
 
 /* ---------- Weekly plan ---------- */
 .pr-week { background: var(--white); color: var(--ink); }
@@ -49,18 +29,12 @@
 .pr-week-note { max-width: 78ch; margin: 22px 0 0; color: var(--graphite); font-size: 14px; line-height: 1.55; }
 
 @media (max-width: 1100px) {
-  .pr-move-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pr-week-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .pr-move-head, .pr-week-head { grid-template-columns: minmax(0, 1fr); }
-  .pr-move-watch { grid-template-columns: minmax(0, 1fr); }
+  .pr-week-head { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .pr-move-steps { gap: 24px 12px; }
-  .pr-move-step h3 { margin-top: 12px; font-size: 18px; }
-  .pr-move-step p { font-size: 14.5px; }
-  .pr-move-num { top: 8px; left: 8px; min-width: 30px; height: 30px; font-size: 11px; }
   .pr-week-tabs { display: flex; border-radius: 12px; }
   .pr-week-tab { flex: 1 1 auto; padding: 0 12px; }
   /* Phones: one row per day, the day name on the left. */

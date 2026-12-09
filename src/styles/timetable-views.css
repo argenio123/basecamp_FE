@@ -66,3 +66,74 @@ html:is([lang="ru"], [lang="es"], [lang="pt"], [lang="bcl"], [lang="ceb"], [lang
   html:not([lang="en"]) #timetable .sd-cal-controls { row-gap: 8px; }
   #timetable .sd-cal-view button { padding: 0 10px; }
 }
+
+/* ---------- Timetable sessions: Book button, "Add to calendar" menu, Level / Zone filters (Timetable.tsx) ----------
+   Each session card holds its own Book link (the card itself is no longer a link) and a calendar menu with
+   Google Calendar, Outlook.com and an .ics file. On tablets and phones both sit on their own row under the session. */
+#timetable .sd-app-slot-card { overflow: visible; }
+#timetable .sd-app-slot-card::before { border-radius: 18px 0 0 18px; }
+#timetable .sd-app-slot:has(.sd-app-addcal[open]) { position: relative; z-index: 3; }
+.sd-app-actions { display: grid; justify-items: end; gap: 10px; }
+#timetable .sd-app-go { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; text-align: center; text-decoration: none; white-space: nowrap; }
+#timetable a.sd-app-go:hover, #timetable a.sd-app-go:focus-visible { border-color: var(--signal); background: var(--signal); color: var(--ink); }
+#timetable a.sd-app-go:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.sd-app-addcal { position: relative; }
+.sd-app-addcal summary { list-style: none; cursor: pointer; }
+.sd-app-addcal summary::-webkit-details-marker { display: none; }
+.sd-app-addcal summary::after { content: "▾"; display: inline-block; margin-left: 6px; transition: transform .2s ease; }
+.sd-app-addcal[open] summary::after { transform: rotate(180deg); }
+#timetable .sd-app-cal { margin: 0; }
+#timetable .sd-app-cal:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.sd-app-addcal-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 4; display: grid; min-width: 230px; margin: 0; padding: 6px; border-radius: 14px; background: var(--white); box-shadow: 0 18px 44px rgba(0,0,0,.35); list-style: none; }
+.sd-app-addcal-menu a { display: block; padding: 11px 12px; border-radius: 10px; color: var(--ink); font: 600 13px/1.3 var(--font-poppins), sans-serif; text-decoration: none; }
+.sd-app-addcal-menu a:hover, .sd-app-addcal-menu a:focus-visible { background: var(--signal); outline: none; }
+
+/* Filter result line + "Clear filters" (empty when no filter is on; kept in place so it can announce changes). */
+.sd-app-filter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0; font: 400 11px/1.4 var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.sd-app-filter-status:empty { margin-top: -10px; }
+#timetable .sd-app-filter-status { color: var(--signal); }
+.sd-app-clear { padding: 8px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+#timetable .sd-app-clear { border-color: rgba(255,255,255,.3); color: var(--white); transition: border-color .25s ease, color .25s ease; }
+#timetable .sd-app-clear:hover, #timetable .sd-app-clear:focus-visible { border-color: var(--signal); color: var(--signal); }
+#timetable .sd-slot-empty { display: grid; justify-items: center; gap: 14px; }
+#timetable .sd-slot-empty p { margin: 0; }
+
+@media (max-width: 860px) {
+  #timetable .sd-app-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+  #timetable .sd-app-go { flex: 1 1 200px; }
+}
+@media (max-width: 640px) {
+  .sd-app-addcal-menu { min-width: 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-app-addcal summary::after { transition: none; }
+}
+
+/* Single filter bar: Discipline / Time of day / Level / Zone as pill dropdowns on one row (2 × 2 on phones).
+   The native select covers the whole pill, so a tap anywhere opens the picker. */
+.sd-app-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sd-app-select { position: relative; display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 14px 40px 14px 18px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: border-color .25s ease, background-color .25s ease; }
+.sd-app-select::after { content: "▾"; position: absolute; top: 50%; right: 17px; transform: translateY(-50%); pointer-events: none; }
+.sd-app-select-label { font: 400 10px/1 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.sd-app-select-value { overflow: hidden; max-width: 240px; font: 400 11px/1 var(--font-geist-mono), monospace; letter-spacing: .12em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.sd-app-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+#timetable .sd-app-select { border-color: rgba(255,255,255,.2); color: var(--white); }
+#timetable .sd-app-select-label { color: rgba(255,255,255,.62); }
+#timetable .sd-app-select::after { color: var(--signal); }
+#timetable .sd-app-select:hover { border-color: var(--signal); }
+#timetable .sd-app-select:has(select:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
+#timetable .sd-app-select[data-active] { border-color: var(--signal); background: var(--signal); color: var(--ink); }
+#timetable .sd-app-select[data-active]::after { color: var(--ink); }
+#timetable .sd-app-select[data-active] .sd-app-select-label { color: var(--ink); opacity: .7; }
+#timetable .sd-app-filterset { gap: 12px; }
+@media (max-width: 640px) {
+  .sd-app-filterbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sd-app-select { display: grid; gap: 6px; padding: 10px 34px 10px 14px; border-radius: 16px; }
+  .sd-app-select::after { right: 13px; }
+  .sd-app-select-value { max-width: none; }
+}
+html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .sd-app-select-value { letter-spacing: .072em; }
+html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .sd-app-select-label { letter-spacing: .096em; }
+html:is([lang="es"], [lang="pt"]) .sd-app-select-value { letter-spacing: .09em; }
+html:is([lang="es"], [lang="pt"]) .sd-app-select-label { letter-spacing: .12em; }
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.sd-app-select-label, .sd-app-select-value) { letter-spacing: 0; }

@@ -891,5 +891,15 @@
  "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "Uma semana de exemplo para cada aula de estação, em três níveis, é mostrada aos membros: criar uma conta é grátis.",
  "A sample week for this class at Starter, Regular and Race prep level.": "Uma semana de exemplo para esta aula nos níveis Iniciante, Regular e Preparação para a prova.",
  "Which days to train, rest and recover around the class.": "Em que dias treinar, descansar e recuperar em torno da aula.",
- "The strength, cardio and mobility work that supports this station.": "O trabalho de força, cardio e mobilidade que apoia esta estação."
+ "The strength, cardio and mobility work that supports this station.": "O trabalho de força, cardio e mobilidade que apoia esta estação.",
+ "Add to calendar: {session}": "Adicionar à agenda: {session}",
+ "Google Calendar": "Google Agenda",
+ "Outlook.com": "Outlook.com",
+ "Apple or other (.ics file)": "Apple ou outro (arquivo .ics)",
+ "Request to book": "Pedir reserva",
+ "Any level": "Qualquer nível",
+ "Zone": "Zona",
+ "Any zone": "Qualquer zona",
+ "{n} of {total} weekly sessions match": "{n} de {total} sessões semanais correspondem",
+ "Clear filters": "Limpar filtros"
 }

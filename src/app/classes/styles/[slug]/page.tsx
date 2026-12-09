@@ -5,7 +5,6 @@ import ClassesEditorialHero from "@/components/programs/ClassesEditorialHero";
 import MembersOnly from "@/components/members/MembersOnly";
 import ClassFactsBand from "@/components/programs/ClassFactsBand";
 import GainList from "@/components/programs/GainList";
-import MovementGuide from "@/components/programs/MovementGuide";
 import StyleSteps from "@/components/programs/StyleSteps";
 import WeeklyPlan from "@/components/programs/WeeklyPlan";
 import { stepImage } from "@/data/workout-details";
@@ -37,7 +36,7 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
   const { slug } = await params;
   // Strings in the request locale (src/i18n/fil/data/workout-*.ts); slugs, images and order are the English ones.
   const { WORKOUT_TYPES } = getData("workout-types");
-  const { CLASS_SPACE, CLASS_SPACE_COMMON, MOVEMENT_GUIDES, WEEKLY_PLAN, WORKOUT_DETAILS } = getData("workout-details");
+  const { CLASS_SPACE, CLASS_SPACE_COMMON, STATION_STRENGTH, WEEKLY_PLAN, WORKOUT_DETAILS } = getData("workout-details");
   const { ROOMS } = getData("facilities");
   const style = WORKOUT_TYPES.find((item) => item.slug === slug);
   if (!style) notFound();
@@ -49,12 +48,11 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
   const ALL_STYLES = { href: localHref("/classes#workout-types"), label: t("All training styles") };
   const detail = WORKOUT_DETAILS[style.slug];
   const station = String(currentIndex + 1).padStart(2, "0");
-  const guide = MOVEMENT_GUIDES[style.slug];
   const space = CLASS_SPACE[style.slug];
   // Sample week: Monday to Sunday, the class name and the station's strength focus filled in.
   const weekdays = SCHEDULE_UI[getLocale()].timetable.weekdayShort;
   const dayNames = [weekdays.Mon, weekdays.Tue, weekdays.Wed, weekdays.Thu, weekdays.Fri, weekdays.Sat, weekdays.Sun];
-  const fill = (text: string) => fmt(text, { station: style.title, strength: guide?.strength ?? "" });
+  const fill = (text: string) => fmt(text, { station: style.title, strength: STATION_STRENGTH[style.slug] ?? "" });
   const planLevels = WEEKLY_PLAN.levels.map((level) => ({
     id: level.id,
     label: level.label,
@@ -101,7 +99,6 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
         <StyleSteps className={style.shortTitle} caption={t("Illustrative session view · {name}", { name: style.shortTitle })} steps={style.session.map((title, i) => ({ title, body: detail?.steps[i] ?? "", image: stepImage(style.slug, i) }))} />
       </section>
 
-      {guide && <MovementGuide slug={style.slug} name={style.title} guide={guide} />}
 
       <section className="section pr-dev-gains" aria-labelledby="pr-dev-gains-title">
         <div className="shell">

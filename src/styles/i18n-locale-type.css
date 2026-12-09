@@ -1893,3 +1893,6 @@ html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .home-offer-strip
 html:is([lang="es"], [lang="pt"]) .home-offer-strip li { letter-spacing: .06em; }
 html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .home-offer-strip li { letter-spacing: 0; }
 @media (max-width: 420px) { html:not([lang="en"]) .home-offer-ribbon { letter-spacing: .03em; } }
+html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .sd-app-filter-status { letter-spacing: .072em; }
+html:is([lang="es"], [lang="pt"]) .sd-app-filter-status { letter-spacing: .09em; }
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .sd-app-filter-status { letter-spacing: 0; }

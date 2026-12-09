@@ -119,101 +119,22 @@ export const WORKOUT_DETAILS: Record<string, WorkoutDetail> = {
 
 export const stepImage = (slug: string, index: number) => `/images/programs/steps/${slug}-${index + 1}.jpg`;
 
-/* ---------- Movement guides (illustrated, src/components/programs/MovementGuide.tsx) ---------- */
-/** Four technique steps per station, in the order of its pictograms (src/components/programs/movement-figures.ts),
- *  plus two common faults. `strength`: the gym work that supports the station, used by the weekly plan. */
-export type MovementGuide = {
-  steps: readonly { title: string; cue: string }[];
-  watch: readonly string[];
-  strength: string;
-};
-
-export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
-  "skierg-conditioning": {
-    steps: [
-      { title: "Reach tall", cue: "Stand an arm's length from the machine, handles high, arms long and knees soft." },
-      { title: "Pull and hinge", cue: "Drive the handles down with your back as the hips hinge. The arms stay long." },
-      { title: "Finish low", cue: "Hands pass the hips, chest over the knees, weight in the heels." },
-      { title: "Return arms first", cue: "Let the handles rise, then stand tall and reach up for the next pull." },
-    ],
-    watch: ["Bending the arms too early: pull from the back, not the biceps.", "Squatting instead of hinging: the hips go back and the knees only soften."],
-    strength: "Back and core strength",
-  },
-  "sled-push": {
-    steps: [
-      { title: "Grip and lean", cue: "Hands on the poles, arms long, hips low. Lean in until the sled takes your weight." },
-      { title: "One straight line", cue: "Head, hips and back heel in a line, with the back flat and the eyes down the lane." },
-      { title: "Drive the knees", cue: "Short, fast steps: push the floor back and bring each knee through under the hips." },
-      { title: "Push past the line", cue: "Stay low for the whole distance and stand up only once the sled has crossed the line." },
-    ],
-    watch: ["Hips rising, which turns the push into a lift.", "Long, slow strides that let the sled stop between steps."],
-    strength: "Leg strength",
-  },
-  "sled-pull": {
-    steps: [
-      { title: "Brace low", cue: "Feet staggered, knees bent, core tight, with the rope running straight from the sled to your hands." },
-      { title: "Reach long", cue: "Reach one hand forward along the rope while the other holds the tension at the hip." },
-      { title: "Pull to the hip", cue: "Drive the elbow back and pull the rope to the hip, then reach with the other hand." },
-      { title: "Step back and repeat", cue: "When you run out of room, step back and keep the pulled rope to one side." },
-    ],
-    watch: ["Standing up tall: stay low so the legs and back share the pull.", "Rope tangling under the feet: keep the pile out of your path."],
-    strength: "Back and grip strength",
-  },
-  "burpee-broad-jumps": {
-    steps: [
-      { title: "Chest to the floor", cue: "Hands down, feet back, and lower until the chest touches the floor." },
-      { title: "Feet to the hands", cue: "Push up and jump both feet in under the hips, landing in a low squat." },
-      { title: "Jump forward", cue: "Swing the arms and jump forward off both feet; the distance comes from the hips." },
-      { title: "Land soft", cue: "Land on both feet with the knees bent, then place the hands for the next rep." },
-    ],
-    watch: ["Landing with stiff legs: bend the knees to absorb the jump.", "Hands placed far ahead of the feet, which stretches out the next rep."],
-    strength: "Leg power and core",
-  },
-  rowing: {
-    steps: [
-      { title: "The catch", cue: "Shins upright, arms long, body tipped slightly forward from the hips." },
-      { title: "Legs first", cue: "Push through the feet while the arms stay straight and the legs do the work." },
-      { title: "The finish", cue: "Lean back slightly and pull the handle to the lower ribs, elbows past the body." },
-      { title: "Recover in order", cue: "Arms away, body over, then bend the knees and slide back to the catch." },
-    ],
-    watch: ["Pulling with the arms before the legs have finished.", "Bending the knees before the handle has cleared them on the way back."],
-    strength: "Leg and back strength",
-  },
-  "farmers-carry": {
-    steps: [
-      { title: "Hinge to pick up", cue: "Handles beside the feet: hips back, flat back, grip hard and stand up with the legs." },
-      { title: "Stand tall", cue: "Shoulders down, ribs over the hips, arms long by your sides." },
-      { title: "Short, quick steps", cue: "Walk with short steps, the handles still and the eyes forward." },
-      { title: "Set down with control", cue: "Stop, hinge the way you picked up, and place the handles down rather than drop them." },
-    ],
-    watch: ["Leaning to one side or shrugging the shoulders.", "Rounding the back to pick up or set down the handles."],
-    strength: "Grip and core strength",
-  },
-  "sandbag-lunges": {
-    steps: [
-      { title: "Bag on the shoulders", cue: "Sit the bag across the upper back, hands holding it in place, chest up." },
-      { title: "Step forward", cue: "Take a long step and land the front foot flat, hip-width from the back foot." },
-      { title: "Lower the back knee", cue: "Drop straight down until the back knee touches the floor, front shin near upright." },
-      { title: "Drive up", cue: "Push through the front foot to stand, then step through with the other leg." },
-    ],
-    watch: ["The front knee caving in: keep it over the middle of the foot.", "Leaning forward under the bag: keep the torso tall."],
-    strength: "Single-leg strength",
-  },
-  "wall-balls": {
-    steps: [
-      { title: "Ball at the chest", cue: "Face the wall an arm's length away, feet shoulder-width, ball held at the chest." },
-      { title: "Squat to depth", cue: "Sit down until the hips pass below the knees, elbows under the ball." },
-      { title: "Drive and throw", cue: "Stand up hard and use that drive to send the ball to the target." },
-      { title: "Catch and sink", cue: "Catch the ball high and ride it straight down into the next squat." },
-    ],
-    watch: ["Throwing with the arms only: the legs make the ball fly.", "Pausing at the top between reps: catch straight into the squat."],
-    strength: "Squat and shoulder strength",
-  },
+/* ---------- Station strength focus (weekly plan) ---------- */
+/** The gym work that supports each station: filled into the weekly plan as `{strength}`. */
+export const STATION_STRENGTH: Record<string, string> = {
+  "skierg-conditioning": "Back and core strength",
+  "sled-push": "Leg strength",
+  "sled-pull": "Back and grip strength",
+  "burpee-broad-jumps": "Leg power and core",
+  "rowing": "Leg and back strength",
+  "farmers-carry": "Grip and core strength",
+  "sandbag-lunges": "Single-leg strength",
+  "wall-balls": "Squat and shoulder strength",
 };
 
 /* ---------- Weekly training plan (src/components/programs/WeeklyPlan.tsx) ---------- */
 /** A sample week around one station class, at three levels. Not the timetable: no days are booked and no times are
- *  given. `{station}` is the class name and `{strength}` the station's MOVEMENT_GUIDES strength focus. */
+ *  given. `{station}` is the class name and `{strength}` the station's STATION_STRENGTH focus. */
 export type PlanKind = "class" | "strength" | "cardio" | "mobility" | "recovery" | "rest";
 export type PlanDay = { kind: PlanKind; title: string; detail: string };
 export type PlanLevel = { id: string; label: string; summary: string; days: readonly PlanDay[] };

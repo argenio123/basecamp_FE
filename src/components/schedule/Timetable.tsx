@@ -10,6 +10,7 @@ import { localizedHref } from "@/i18n/paths";
 import { fmt as fill } from "@/i18n/ui";
 import { SCHEDULE_UI, type ScheduleUi } from "@/i18n/ui-sections/schedule";
 import { bookHref, requestHref, type SpotInfo } from "@/lib/bookings/types";
+import { type CalendarLinks, calendarLinks } from "./calendar-links";
 import { useSpots, ymd } from "./useSpots";
 
 type Weekday = (typeof WEEKDAYS)[number];
@@ -119,14 +120,32 @@ function rangeLabels(first: Date, last: Date, locale: string) {
   return { title, range };
 }
 
-/** Google Calendar link for a slot with a concrete start time on a known date (none for TBA times). */
-function calendarHref(slot: TimetableEntry, date: Date | undefined) {
-  const t = readTime(slot.time);
-  if (!date || !t.start) return null;
-  const end = t.end ?? { h: t.start.h + 1, m: t.start.m };
-  const stamp = (c: Clock) => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, "0")}${String(date.getDate()).padStart(2, "0")}T${String(c.h).padStart(2, "0")}${String(c.m).padStart(2, "0")}00`;
-  const q = new URLSearchParams({ action: "TEMPLATE", text: `${slot.title} · BaseCamp CamSur`, dates: `${stamp(t.start)}/${stamp(end)}`, ctz: "Asia/Manila", location: "BaseCamp CamSur, Pili, Camarines Sur" });
-  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+/** "Add to calendar" menu: a native disclosure that also closes on Escape or a click elsewhere. */
+function CalendarMenu({ links, label, ui }: { links: CalendarLinks; label: string; ui: Ui }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const outside = (e: Event) => { if (el.open && !el.contains(e.target as Node)) el.open = false; };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !el.open) return;
+      el.open = false;
+      el.querySelector("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, []);
+  return (
+    <details ref={ref} className="sd-app-addcal">
+      <summary className="sd-app-cal" aria-label={label}>{ui.addToCalendar}</summary>
+      <ul className="sd-app-addcal-menu">
+        <li><a href={links.google} target="_blank" rel="noopener noreferrer">{ui.calGoogle}</a></li>
+        <li><a href={links.outlook} target="_blank" rel="noopener noreferrer">{ui.calOutlook}</a></li>
+        <li><a href={links.ics} download={links.file}>{ui.calFile}</a></li>
+      </ul>
+    </details>
+  );
 }
 
 function Slot({ slot, date, index, ended, spot, price, ui, labels }: { slot: TimetableEntry; date?: Date; index: number; ended?: boolean; spot?: SpotInfo; price?: string | null; ui: Ui; labels: TimetableLabels }) {
@@ -138,41 +157,39 @@ function Slot({ slot, date, index, ended, spot, price, ui, labels }: { slot: Tim
   const status = ended ? { label: ui.status.ended, tone: "ended" as const } : live?.state === "full" ? { label: ui.status.full, tone: "full" as const } : live ? { label: ui.status.open, tone: "open" as const } : statusOf(slot, ui);
   // Instant booking (/pay/book) stays English by design; request links stay in the page's language (/fil/schedule/book).
   const href = live?.state === "bookable" ? bookHref(slot.id, day) : localizedHref(live?.state === "full" ? requestHref(slot.id, day, true) : `/schedule/book?service=class&item=${encodeURIComponent(slot.id)}`, locale);
-  const go = live?.state === "bookable" ? (price ? fill(ui.bookPrice, { price }) : ui.book) : live?.state === "full" ? ui.waitlist : ui.request;
+  // The button says what happens: book now (live), join the waitlist (full), or send a booking request (before opening).
+  const go = live?.state === "bookable" ? (price ? fill(ui.bookPrice, { price }) : ui.book) : live?.state === "full" ? ui.waitlist : ui.requestBook;
   const duration = t.start && t.end ? minutes(t.start, t.end) : null;
-  const calendar = ended ? null : calendarHref(slot, date);
   const meta = [slot.coach ? fill(ui.coach, { name: slot.coach }) : ui.coachTba, slot.zone, slot.level].filter(Boolean);
-  const action = live?.state === "bookable" ? (price ? fill(ui.ariaBookPrice, { price }) : ui.ariaBook) : live?.state === "full" ? ui.ariaWaitlist : ui.ariaRequest;
-
-  const content = (
-    <>
-      <span className="sd-app-time">
-        <strong>{t.label}</strong>
-        {t.part && <small>{t.part}</small>}
-        {t.end && <small className="sd-app-end">{fill(ui.until, { time: fmt(t.end) })}</small>}
-      </span>
-      <span className="sd-app-body">
-        <span className="sd-app-title">{slot.title}</span>
-        <span className="sd-app-meta">{meta.join(" · ")}</span>
-        <span className="sd-app-tags">
-          <span className="sd-app-chip">{chipLabel(labels, slot.category)}</span>
-          <span className="sd-app-status" data-tone={status.tone}>{status.label}</span>
-          <span className="sd-app-chip sd-app-chip-quiet">{duration ? fill(ui.minutes, { n: duration }) : ui.durationTba}</span>
-        </span>
-      </span>
-      <span className="sd-app-spots"><strong>{live ? live.left : slot.capacity ?? "TBA"}</strong><small>{live ? ui.spotsLeft : ui.spots}</small></span>
-      <span className="sd-app-go" aria-hidden="true">{ended ? ui.status.ended : go}</span>
-    </>
-  );
+  // Concrete times on a known day only (none for TBA times or ended sessions).
+  const calendar = !ended && date && t.start ? calendarLinks(slot, date, t.start, t.end, meta.join(" · ")) : null;
+  const session = `${slot.title}, ${labels.weekday[slot.day]} ${slot.time}`;
 
   return (
     <li className="sd-app-slot" data-category={slot.category} data-ended={ended ? "" : undefined} style={{ "--i": index } as CSSProperties}>
-      {ended ? (
-        <div className="sd-app-slot-card">{content}</div>
-      ) : (
-        <Link href={href} aria-label={`${labels.weekday[slot.day]}, ${slot.time}: ${slot.title}. ${status.label}.${live ? fill(ui.ariaSpots, { left: live.left, capacity: live.capacity }) : ""} ${action}`}>{content}</Link>
-      )}
-      {calendar && <a className="sd-app-cal" href={calendar} target="_blank" rel="noopener noreferrer">{ui.addToCalendar}</a>}
+      <div className={ended ? "sd-app-slot-card" : "sd-app-slot-card sd-app-live"}>
+        <span className="sd-app-time">
+          <strong>{t.label}</strong>
+          {t.part && <small>{t.part}</small>}
+          {t.end && <small className="sd-app-end">{fill(ui.until, { time: fmt(t.end) })}</small>}
+        </span>
+        <span className="sd-app-body">
+          <span className="sd-app-title">{slot.title}</span>
+          <span className="sd-app-meta">{meta.join(" · ")}</span>
+          <span className="sd-app-tags">
+            <span className="sd-app-chip">{chipLabel(labels, slot.category)}</span>
+            <span className="sd-app-status" data-tone={status.tone}>{status.label}</span>
+            <span className="sd-app-chip sd-app-chip-quiet">{duration ? fill(ui.minutes, { n: duration }) : ui.durationTba}</span>
+          </span>
+        </span>
+        <span className="sd-app-spots"><strong>{live ? live.left : slot.capacity ?? "TBA"}</strong><small>{live ? ui.spotsLeft : ui.spots}</small></span>
+        <span className="sd-app-actions">
+          {ended
+            ? <span className="sd-app-go">{ui.status.ended}</span>
+            : <Link className="sd-app-go" href={href} aria-label={`${go}: ${session}. ${status.label}.${live ? fill(ui.ariaSpots, { left: live.left, capacity: live.capacity }) : ""}`}>{go}</Link>}
+          {calendar && <CalendarMenu links={calendar} label={fill(ui.addToCalendarFor, { session })} ui={ui} />}
+        </span>
+      </div>
     </li>
   );
 }
@@ -343,6 +360,23 @@ const RANGE_WEEKS = 52;
 const RANGE_MONTHS = 24;
 
 /**
+ * One filter in the single filter bar: a pill showing its name and current choice, with a native select laid over
+ * it (opens the phone's own picker; keyboard and screen readers get a labelled select).
+ */
+function FilterSelect<T extends string>({ label, all, value, options, name, onPick }: { label: string; all: string; value: T | "all"; options: readonly T[]; name: (v: T) => string; onPick: (v: T | "all") => void }) {
+  return (
+    <label className="sd-app-select" data-active={value === "all" ? undefined : ""}>
+      <span className="sd-app-select-label">{label}</span>
+      <span className="sd-app-select-value" aria-hidden="true">{value === "all" ? all : name(value)}</span>
+      <select value={value} onChange={(e) => onPick(e.target.value as T | "all")}>
+        <option value="all">{all}</option>
+        {options.map((o) => <option key={o} value={o}>{name(o)}</option>)}
+      </select>
+    </label>
+  );
+}
+
+/**
  * Timetable calendar styled like the BaseCamp app "Find your rhythm" screen (brand book 2026, Screens · Book).
  * The weekly timetable repeats every week, so any date shows that weekday's sessions. Week view is a long strip of
  * days and month view a row of months; both drag left / right with the mouse (or swipe), and the arrows glide by a
@@ -365,13 +399,22 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
   const [flipped, setFlipped] = useState(false);
   const [filter, setFilter] = useState<Category | "all">("all");
   const [part, setPart] = useState<Part | "all">("all");
+  const [level, setLevel] = useState<string>("all");
+  const [zone, setZone] = useState<string>("all");
   const [, bump] = useReducer((x: number) => x + 1, 0);
   const categories = [...new Set(slots.map((s) => s.category))];
   const parts = PARTS.filter((p) => slots.some((s) => partOf(s) === p));
   // When every session type sits in a single time of day, a second "time of day" row would repeat the first.
   const partsRepeat = categories.length > 1 && categories.every((c) => new Set(slots.filter((s) => s.category === c).map(partOf)).size === 1);
 
-  const matches = (s: TimetableEntry) => (filter === "all" || s.category === filter) && (part === "all" || partOf(s) === part);
+  // Level and zone chips list each value once, in timetable order (Monday first).
+  const levels = [...new Set(slots.flatMap((s) => (s.level ? [s.level] : [])))];
+  const zones = [...new Set(slots.flatMap((s) => (s.zone ? [s.zone] : [])))];
+  const matches = (s: TimetableEntry) =>
+    (filter === "all" || s.category === filter) && (part === "all" || partOf(s) === part) && (level === "all" || s.level === level) && (zone === "all" || s.zone === zone);
+  const filtersOn = filter !== "all" || part !== "all" || level !== "all" || zone !== "all";
+  const clearFilters = () => { setFilter("all"); setPart("all"); setLevel("all"); setZone("all"); };
+  const weekMatches = slots.filter(matches).length;
   const daySlots = (d: Weekday) => slots.filter((s) => s.day === d && matches(s));
   const today = now ? atMidnight(now) : null;
   const isToday = (d: Date) => !!today && sameDay(d, today);
@@ -739,22 +782,20 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
       </div>
 
       <div className="sd-app-filterset" data-reveal>
-        {categories.length > 1 && (
-          <div className="sd-app-filters" role="toolbar" aria-label={partsRepeat ? ui.filterSession : ui.filterDiscipline}>
-            <span className="sd-app-filter-label">{partsRepeat ? ui.session : ui.discipline}</span>
-            {(["all", ...categories] as const).map((c) => (
-              <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)}>{c === "all" ? ui.all : chipLabel(labels, c)}</button>
-            ))}
-          </div>
-        )}
-        {parts.length > 1 && !partsRepeat && (
-          <div className="sd-app-filters" role="toolbar" aria-label={ui.filterTime}>
-            <span className="sd-app-filter-label">{ui.timeOfDay}</span>
-            {(["all", ...parts] as const).map((p) => (
-              <button key={p} type="button" aria-pressed={part === p} onClick={() => setPart(p)}>{p === "all" ? ui.allDay : ui.parts[p]}</button>
-            ))}
-          </div>
-        )}
+        <div className="sd-app-filterbar" role="group" aria-label={ui.filterSession}>
+          {categories.length > 1 && (
+            <FilterSelect label={partsRepeat ? ui.session : ui.discipline} all={ui.all} value={filter} options={categories} name={(c) => chipLabel(labels, c)} onPick={setFilter} />
+          )}
+          {parts.length > 1 && !partsRepeat && <FilterSelect label={ui.timeOfDay} all={ui.allDay} value={part} options={parts} name={(p) => ui.parts[p]} onPick={setPart} />}
+          {levels.length > 1 && <FilterSelect label={ui.level} all={ui.anyLevel} value={level} options={levels} name={(v) => v} onPick={setLevel} />}
+          {zones.length > 1 && <FilterSelect label={ui.zone} all={ui.anyZone} value={zone} options={zones} name={(v) => v} onPick={setZone} />}
+        </div>
+        <p className="sd-app-filter-status" aria-live="polite">
+          {filtersOn && <>
+            <span>{fill(ui.matching, { n: weekMatches, total: slots.length })}</span>
+            <button type="button" className="sd-app-clear" onClick={clearFilters}>{ui.clearFilters}</button>
+          </>}
+        </p>
       </div>
 
       <div key={selected?.toDateString() ?? "initial"} className="sd-app-list" role="tabpanel" id="sd-day-panel" data-past={dayPast ? "" : undefined}>
@@ -767,7 +808,7 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
           ? <p className="sd-slot-empty">{fill(ui.opensNote, { date: openingDate.toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) })}</p>
           : list.length
           ? <ul data-reveal="stagger">{list.map((slot, i) => <Slot slot={slot} date={selected ?? undefined} index={i} key={slot.id} ended={!!selected && !!now && hasEnded(slot, selected, now)} spot={spots?.slots[slot.id]} price={spots?.price} ui={ui} labels={labels} />)}</ul>
-          : <p className="sd-slot-empty">{ui.empty}</p>}
+          : <div className="sd-slot-empty"><p>{ui.empty}</p>{filtersOn && <button type="button" className="sd-app-clear" onClick={clearFilters}>{ui.clearFilters}</button>}</div>}
       </div>
       <p className="sd-caption" data-reveal>{labels.caption}</p>
     </div>

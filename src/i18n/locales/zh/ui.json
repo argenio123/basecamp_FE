@@ -891,5 +891,15 @@
  "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "每个站点课程的三个级别示例周仅向会员展示:创建账户免费。",
  "A sample week for this class at Starter, Regular and Race prep level.": "本课程在入门、常规和赛前准备三个级别的示例周。",
  "Which days to train, rest and recover around the class.": "围绕课程,哪些天训练、休息和恢复。",
- "The strength, cardio and mobility work that supports this station.": "支持本站点的力量、有氧和灵活性训练。"
+ "The strength, cardio and mobility work that supports this station.": "支持本站点的力量、有氧和灵活性训练。",
+ "Add to calendar: {session}": "添加到日历:{session}",
+ "Google Calendar": "Google 日历",
+ "Outlook.com": "Outlook.com",
+ "Apple or other (.ics file)": "Apple 或其他(.ics 文件)",
+ "Request to book": "申请预订",
+ "Any level": "任意级别",
+ "Zone": "区域",
+ "Any zone": "任意区域",
+ "{n} of {total} weekly sessions match": "每周 {total} 节课中有 {n} 节符合",
+ "Clear filters": "清除筛选"
 }

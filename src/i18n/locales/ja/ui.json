@@ -891,5 +891,15 @@
  "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "すべてのステーションクラスの3レベル別サンプル週は会員に表示されます。アカウント作成は無料です。",
  "A sample week for this class at Starter, Regular and Race prep level.": "入門、レギュラー、レース準備の各レベルでのこのクラスのサンプル週。",
  "Which days to train, rest and recover around the class.": "クラスの前後でいつトレーニングし、休み、回復するか。",
- "The strength, cardio and mobility work that supports this station.": "このステーションを支える筋力、有酸素、モビリティのトレーニング。"
+ "The strength, cardio and mobility work that supports this station.": "このステーションを支える筋力、有酸素、モビリティのトレーニング。",
+ "Add to calendar: {session}": "カレンダーに追加:{session}",
+ "Google Calendar": "Google カレンダー",
+ "Outlook.com": "Outlook.com",
+ "Apple or other (.ics file)": "Apple・その他(.ics ファイル)",
+ "Request to book": "予約をリクエスト",
+ "Any level": "すべてのレベル",
+ "Zone": "ゾーン",
+ "Any zone": "すべてのゾーン",
+ "{n} of {total} weekly sessions match": "週{total}セッション中{n}件が該当",
+ "Clear filters": "絞り込みを解除"
 }
