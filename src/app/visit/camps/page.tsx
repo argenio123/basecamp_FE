@@ -47,7 +47,8 @@ export default async function CampsPage() {
       <CampWho id="who" eyebrow={CAMPS_WHO.eyebrow} title={CAMPS_WHO.title} intro={CAMPS_WHO.intro} items={CAMPS_WHO.items}
         link={{ href: localHref("/visit/groups"), label: CAMPS_WHO.groupsLabel }} />
 
-      {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
+      {/* Members only (9 Dec 2026, owner): package rates, the comparison, the proposed dates and places, and the
+          day-by-day plans sit behind one log-in panel. */}
       <MembersOnly kind="prices">
       {packages.length > 0 && (
         <TileSection id="packages" eyebrow={t("Camp packages · Published rates")} title={t("Pick your camp.")} intro={camps?.intro || undefined} items={packages}>
@@ -57,7 +58,6 @@ export default async function CampsPage() {
 
       <CampCompare id="compare" eyebrow={CAMPS_COMPARE.eyebrow} title={CAMPS_COMPARE.title} intro={CAMPS_COMPARE.intro}
         items={visible} exchangeRate={c.settings.exchangeRate} labels={CAMPS_COMPARE} />
-      </MembersOnly>
 
       <RowsSection id="camp-details" layout="cards" eyebrow={t("Dates and places")} title={t("Proposed first camps.")} intro={t("Dates and places are proposed for the owner's sign-off. Camps are enquiry only: no online deposit.")} pendingLabel={t("Proposed")} rows={[
         { label: t("Weekend camp"), value: t(PROPOSED_CAMPS.weekend), pending: true },
@@ -69,6 +69,7 @@ export default async function CampsPage() {
 
       {/* Day-by-day plan for each camp (proposed, 4 Dec 2026). */}
       <CampPlans />
+      </MembersOnly>
 
       {/* Same layout as "How a session runs" on class pages: sticky photo left, benefits scroll right. */}
       <section className="section pr-dev-steps" id="camps" aria-labelledby="vc-camps-title">
