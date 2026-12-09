@@ -57,3 +57,7 @@ next-env.d.ts
 # Claude Code local data (agent worktrees, session settings)
 /.claude/
 /.i18n-collect/
+
+# git hooks and GitHub workflows (kept locally, not in the repository)
+/.githooks/
+/.github/
