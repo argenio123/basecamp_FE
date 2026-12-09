@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
@@ -41,7 +40,6 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
   const ui = CLASSES_UI[useLocale()].coverflow;
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef<number | null>(null);
   const dragDelta = useRef(0);
@@ -111,7 +109,9 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
       setIsDragging(true);
     }
 
-    if (didDrag.current) setDragOffset(nextOffset);
+    // The cards stay where they are while the pointer is held (9 Dec 2026, owner): the drag is only measured here,
+    // and on release the strip slides to the card it points to (finishPointerGesture). Moving them with the pointer
+    // let a long drag carry every card off the stage.
   };
 
   const finishPointerGesture = (event: PointerEvent<HTMLDivElement>) => {
@@ -141,7 +141,6 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
     dragStart.current = null;
     dragDelta.current = 0;
     samples.current = [];
-    setDragOffset(0);
     setIsDragging(false);
   };
 
@@ -154,7 +153,6 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
     dragDelta.current = 0;
     didDrag.current = false;
     pointerDownIndex.current = null;
-    setDragOffset(0);
     setIsDragging(false);
   };
 
@@ -183,7 +181,6 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
     >
       <div
         className={`program-coverflow-stage${isDragging ? " is-dragging" : ""}`}
-        style={{ "--drag-offset": `${dragOffset}px` } as CSSProperties}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishPointerGesture}
