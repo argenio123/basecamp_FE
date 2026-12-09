@@ -16,6 +16,7 @@ import type { Availability } from "@/content/types";
 import { useLocale } from "@/i18n/client";
 import { fmt } from "@/i18n/ui";
 import { CLASSES_UI } from "@/i18n/ui-sections/classes";
+import { coverflowCardStep, releaseVelocity, settleIndex } from "@/components/coverflow-settle";
 
 type Program = {
   title: string;
@@ -32,7 +33,6 @@ type ProgramCoverflowProps = {
   titleClassName?: string;
 };
 
-const swipeThreshold = 56;
 /** Above this many cards, mobile shows the "03 / 13" count instead of the dots (the dots would overflow at 390px). */
 const maxDots = 7;
 
@@ -47,6 +47,8 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
   const dragDelta = useRef(0);
   const didDrag = useRef(false);
   const pointerDownIndex = useRef<number | null>(null);
+  // Recent pointer positions, for the release speed (a fast flick carries the strip further).
+  const samples = useRef<{ x: number; t: number }[]>([]);
   const needsFreshHoverMovement = useRef(false);
 
   const hideDescriptionDuringNavigation = () => {
@@ -81,6 +83,7 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
     dragStart.current = event.clientX;
     dragDelta.current = 0;
     didDrag.current = false;
+    samples.current = [{ x: event.clientX, t: event.timeStamp }];
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
@@ -100,6 +103,8 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
 
     const nextOffset = event.clientX - dragStart.current;
     dragDelta.current = nextOffset;
+    samples.current.push({ x: event.clientX, t: event.timeStamp });
+    if (samples.current.length > 12) samples.current.shift();
 
     if (!didDrag.current && Math.abs(nextOffset) > 6) {
       didDrag.current = true;
@@ -119,8 +124,14 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
 
-    if (dragDelta.current <= -swipeThreshold) moveNext();
-    if (dragDelta.current >= swipeThreshold) movePrevious();
+    // A drag never leaves the strip part-way across a card (9 Dec 2026): it settles on the next card in the direction
+    // of the drag, a fast flick carries it further, and it stops at the first or last card (coverflow-settle.ts).
+    if (wasDrag) {
+      const step = coverflowCardStep(window.innerWidth, window.matchMedia("(max-width: 760px)").matches);
+      const velocity = releaseVelocity(samples.current, event.timeStamp);
+      const target = settleIndex({ current: activeIndex, count: programs.length, delta: dragDelta.current, velocity, step });
+      if (target !== activeIndex) moveTo(target);
+    }
     // A tap/click (not a swipe) on the front card opens its page; on a side card it brings that card forward.
     const openHref = !wasDrag && selectedIndex !== null && selectedIndex === activeIndex ? programs[selectedIndex]?.href : undefined;
     if (openHref) router.push(openHref);
@@ -129,6 +140,7 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
     pointerDownIndex.current = null;
     dragStart.current = null;
     dragDelta.current = 0;
+    samples.current = [];
     setDragOffset(0);
     setIsDragging(false);
   };
@@ -176,6 +188,8 @@ export default function ProgramCoverflow({ programs, titleClassName = "" }: Prog
         onPointerMove={handlePointerMove}
         onPointerUp={finishPointerGesture}
         onPointerCancel={cancelPointerGesture}
+        // If the browser takes the pointer away without a pointer-up, settle anyway instead of resting mid-drag.
+        onLostPointerCapture={finishPointerGesture}
       >
         {programs.map((program, index) => {
           let offset = index - activeIndex;

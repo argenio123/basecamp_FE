@@ -287,6 +287,8 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 .program-coverflow-stage.is-dragging { cursor: grabbing; }
 .program-coverflow-card { position: absolute; top: 0; left: 50%; width: min(76vw, 1020px); height: 100%; overflow: hidden; padding: 0; border: 0; border-radius: clamp(28px, 3vw, 44px); color: white; background: var(--olive-dark); box-shadow: 0 28px 70px rgba(21,23,19,.24); cursor: pointer; transform-style: preserve-3d; will-change: transform, opacity; transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .55s ease, filter .55s ease; }
 .program-coverflow-stage.is-dragging .program-coverflow-card { transition-duration: .08s; }
+/* Less motion asked for: the strip jumps to the card it settles on instead of sliding there. */
+@media (prefers-reduced-motion: reduce) { .program-coverflow-card { transition: none; } }
 .program-coverflow-card[data-offset="0"] { z-index: 5; opacity: 1; transform: translate3d(calc(-50% + var(--drag-offset)), 0, 0) rotateY(0) scale(1); }
 .program-coverflow-card[data-offset="-1"] { z-index: 4; opacity: .72; transform: translate3d(calc(-50% - min(45vw, 610px) + var(--drag-offset)), 28px, -170px) rotateY(12deg) scale(.88); filter: saturate(.72) brightness(.72); }
 .program-coverflow-card[data-offset="1"] { z-index: 4; opacity: .72; transform: translate3d(calc(-50% + min(45vw, 610px) + var(--drag-offset)), 28px, -170px) rotateY(-12deg) scale(.88); filter: saturate(.72) brightness(.72); }
