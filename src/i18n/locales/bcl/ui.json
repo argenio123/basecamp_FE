@@ -876,5 +876,15 @@
  "Free to create, and your language and settings are kept.": "Libreng gibuhon, asin naitatago an saimong tataramon asin settings.",
  "Log in first to send a booking request.": "Mag-log in muna tanganing makapadara nin booking request.",
  "Log in first to send your request.": "Mag-log in muna tanganing maipadara an saimong request.",
- "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "Hali sa member account an mga booking request, tanganing duman mi ini makumpirma. Libre an paggibo nin account, asin mabalik ka tulos sa form na ini."
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "Hali sa member account an mga booking request, tanganing duman mi ini makumpirma. Libre an paggibo nin account, asin mabalik ka tulos sa form na ini.",
+ "Close gallery": "Sarhan an gallery",
+ "Enlarge {title}": "Padakulaon an {title}",
+ "Floor plan zones": "Mga zone sa floor plan",
+ "Ground floor": "Enot na palapag",
+ "More about this zone": "Dagdag manongod sa zone na ini",
+ "Room gallery": "Gallery kan mga kuwarto",
+ "Room {n} of {count}": "Kuwarto {n} sa {count}",
+ "Rooms in {zone}": "Mga kuwarto sa {zone}",
+ "Second floor": "Ikaduwang palapag",
+ "View all {count} rooms": "Hilingon an gabos na {count} kuwarto"
 }

@@ -877,7 +877,17 @@
   "{teams} teams of {min} to {max} ({n} athletes)",
   "{title} equipment",
   "{type} at BaseCamp CamSur",
-  "← Change inquiry type"
+  "← Change inquiry type",
+  "Close gallery",
+  "Enlarge {title}",
+  "Floor plan zones",
+  "Ground floor",
+  "More about this zone",
+  "Room gallery",
+  "Room {n} of {count}",
+  "Rooms in {zone}",
+  "Second floor",
+  "View all {count} rooms"
  ],
  "site": [
   " BaseCamp on {platform} (opens in a new tab)",
@@ -2845,6 +2855,24 @@
   "{tier} tier",
   "{title}, {cadence}. Request a place",
   "☀ Sunrise",
-  "☾ Night"
+  "☾ Night",
+  "Floor plan",
+  "Walk the building, room by room.",
+  "The approved ground-floor design from above. Pick a numbered zone to see its rooms; the stairs lead up to the recovery level.",
+  "Top-down render of the approved BaseCamp CamSur ground floor with its training, changing, café and studio zones",
+  "Rigs, plates and open floor for CrossFit-style and HYROX-style work.",
+  "Rigs, platforms, open floor.",
+  "Desks for a planned work area; access details TBC.",
+  "Lockers & showers",
+  "Women's and men's changing rooms with showers.",
+  "Racks, free weights and cardio machines in one open room.",
+  "Fitness gym",
+  "Strength and cardio, open access.",
+  "A planned counter for coffee and post-session refuels.",
+  "Lobby & reception",
+  "Check in, meet up and wait in the lounge.",
+  "A timber-floored studio for yoga, mobility and breathwork.",
+  "Recovery level (upstairs)",
+  "The stairs lead to the second floor: lounge, plunge pools, hyperbaric chamber, therapy rooms and showers."
  ]
 }

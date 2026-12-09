@@ -876,5 +876,15 @@
  "Free to create, and your language and settings are kept.": "Создать бесплатно, а язык и настройки сохраняются.",
  "Log in first to send a booking request.": "Сначала войдите, чтобы отправить запрос на запись.",
  "Log in first to send your request.": "Сначала войдите, чтобы отправить запрос.",
- "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "Запросы на запись отправляются из аккаунта участника, чтобы мы подтвердили их там. Создать аккаунт можно бесплатно, и вы сразу вернётесь к этой форме."
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "Запросы на запись отправляются из аккаунта участника, чтобы мы подтвердили их там. Создать аккаунт можно бесплатно, и вы сразу вернётесь к этой форме.",
+ "Close gallery": "Закрыть галерею",
+ "Enlarge {title}": "Увеличить: {title}",
+ "Floor plan zones": "Зоны на плане",
+ "Ground floor": "Первый этаж",
+ "More about this zone": "Подробнее об этой зоне",
+ "Room gallery": "Галерея помещений",
+ "Room {n} of {count}": "Помещение {n} из {count}",
+ "Rooms in {zone}": "Помещения: {zone}",
+ "Second floor": "Второй этаж",
+ "View all {count} rooms": "Все помещения ({count})"
 }

@@ -876,5 +876,15 @@
  "Free to create, and your language and settings are kept.": "무료로 만들 수 있고, 언어와 설정이 저장됩니다.",
  "Log in first to send a booking request.": "예약 요청을 보내려면 먼저 로그인하세요.",
  "Log in first to send your request.": "요청을 보내려면 먼저 로그인하세요.",
- "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "예약 요청은 회원 계정에서 보내므로 계정에서 확인해 드릴 수 있습니다. 계정 만들기는 무료이며, 바로 이 양식으로 돌아옵니다."
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "예약 요청은 회원 계정에서 보내므로 계정에서 확인해 드릴 수 있습니다. 계정 만들기는 무료이며, 바로 이 양식으로 돌아옵니다.",
+ "Close gallery": "갤러리 닫기",
+ "Enlarge {title}": "{title} 크게 보기",
+ "Floor plan zones": "평면도 구역",
+ "Ground floor": "1층",
+ "More about this zone": "이 구역 자세히 보기",
+ "Room gallery": "공간 갤러리",
+ "Room {n} of {count}": "{count}개 중 {n}번째 공간",
+ "Rooms in {zone}": "{zone}의 공간",
+ "Second floor": "2층",
+ "View all {count} rooms": "{count}개 공간 모두 보기"
 }

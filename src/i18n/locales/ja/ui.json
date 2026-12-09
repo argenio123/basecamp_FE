@@ -876,5 +876,15 @@
  "Free to create, and your language and settings are kept.": "作成は無料で、言語と設定が保存されます。",
  "Log in first to send a booking request.": "予約リクエストを送るには、先にログインしてください。",
  "Log in first to send your request.": "リクエストを送るには、先にログインしてください。",
- "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "予約リクエストは会員アカウントから送られるため、アカウント上で確認できます。アカウント作成は無料で、すぐにこのフォームに戻ります。"
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "予約リクエストは会員アカウントから送られるため、アカウント上で確認できます。アカウント作成は無料で、すぐにこのフォームに戻ります。",
+ "Close gallery": "ギャラリーを閉じる",
+ "Enlarge {title}": "{title}を拡大",
+ "Floor plan zones": "フロアプランのゾーン",
+ "Ground floor": "1階",
+ "More about this zone": "このゾーンの詳細",
+ "Room gallery": "ルームギャラリー",
+ "Room {n} of {count}": "{count}室中{n}室目",
+ "Rooms in {zone}": "{zone}の部屋",
+ "Second floor": "2階",
+ "View all {count} rooms": "全{count}室を見る"
 }

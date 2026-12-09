@@ -876,5 +876,15 @@
  "Free to create, and your language and settings are kept.": "Gratis, y se guardan tu idioma y tus ajustes.",
  "Log in first to send a booking request.": "Inicia sesión primero para enviar una solicitud de reserva.",
  "Log in first to send your request.": "Inicia sesión primero para enviar tu solicitud.",
- "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "Las solicitudes de reserva se envían desde una cuenta de miembro, para confirmarlas allí. Crear una cuenta es gratis, y vuelves directamente a este formulario."
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "Las solicitudes de reserva se envían desde una cuenta de miembro, para confirmarlas allí. Crear una cuenta es gratis, y vuelves directamente a este formulario.",
+ "Close gallery": "Cerrar galería",
+ "Enlarge {title}": "Ampliar {title}",
+ "Floor plan zones": "Zonas del plano",
+ "Ground floor": "Planta baja",
+ "More about this zone": "Más sobre esta zona",
+ "Room gallery": "Galería de salas",
+ "Room {n} of {count}": "Sala {n} de {count}",
+ "Rooms in {zone}": "Salas en {zone}",
+ "Second floor": "Segunda planta",
+ "View all {count} rooms": "Ver las {count} salas"
 }

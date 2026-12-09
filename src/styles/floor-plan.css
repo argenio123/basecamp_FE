@@ -1,0 +1,99 @@
+/* Interactive floor plan (src/components/facilities/FloorPlanExplorer.tsx). A dark band: the warm top-view render reads
+   best on ink, with signal-green pins. Desktop: plan (left) and zone panel (right) side by side; tablets and phones
+   stack them. The gallery is a native <dialog>. Prefix: fp-. */
+.fp { padding-block: clamp(72px, 9vw, 128px); color: var(--white); background: var(--ink); }
+.fp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 16px 56px; margin-bottom: clamp(32px, 4vw, 56px); }
+.fp-eyebrow { grid-column: 1 / -1; margin: 0; color: var(--signal); font: 400 13px/1.3 var(--font-geist-mono), monospace; letter-spacing: .22em; text-transform: uppercase; }
+.fp-head h2 { margin: 0; color: var(--white); }
+.fp-intro { margin: 0; color: rgba(255, 255, 255, .78); font-size: 17px; line-height: 1.55; }
+
+.fp-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: clamp(28px, 3.5vw, 56px); }
+.fp-map-col { min-width: 0; }
+
+/* The plan and its pins */
+.fp-map { position: relative; margin: 0; overflow: hidden; border-radius: 6px; background: var(--graphite); }
+.fp-map-image { object-fit: cover; filter: var(--img-grade); }
+.fp-pins { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.fp-pin-spot { position: absolute; transform: translate(-50%, -50%); }
+.fp-pin { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--signal); border-radius: 50%; color: var(--white); background: rgba(21, 23, 19, .86); font: 700 13px/1 var(--font-geist-mono), monospace; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .2s ease, color .2s ease, background-color .2s ease; }
+.fp-pin:hover { transform: scale(1.08); }
+.fp-pin.is-active { color: var(--ink); background: var(--signal); box-shadow: 0 0 0 6px rgba(198, 244, 50, .28), 0 6px 18px rgba(0, 0, 0, .35); }
+.fp-pin-up { font-size: 17px; }
+/* Zone name beside a pin: on hover, and always for the picked zone. */
+.fp-pin-name { position: absolute; top: 50%; left: calc(100% + 8px); padding: 6px 10px; border-radius: 4px; color: var(--ink); background: var(--white); font-size: 13px; font-weight: 650; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity .2s ease; }
+.fp-pin-spot[data-side="start"] .fp-pin-name { right: calc(100% + 8px); left: auto; }
+.fp-pin-spot:hover .fp-pin-name, .fp-pin.is-active + .fp-pin-name { opacity: 1; }
+
+/* The same zones as buttons */
+.fp-zones { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.fp-zone { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 8px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; color: var(--white); background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+.fp-zone:hover { border-color: var(--white); }
+.fp-zone[aria-pressed="true"] { border-color: var(--signal); color: var(--ink); background: var(--signal); }
+.fp-zone-num { display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .12); font: 700 11px/1 var(--font-geist-mono), monospace; }
+.fp-zone[aria-pressed="true"] .fp-zone-num { background: rgba(21, 23, 19, .14); }
+.fp-zone:focus-visible, .fp-thumb:focus-visible, .fp-photo:focus-visible, .fp-all:focus-visible, .fp-dialog-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+/* The picked zone */
+.fp-panel { min-width: 0; }
+.fp-panel-floor { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--signal); font: 400 12px/1.3 var(--font-geist-mono), monospace; letter-spacing: .18em; text-transform: uppercase; }
+.fp-panel-floor span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--ink); background: var(--signal); font-weight: 700; letter-spacing: 0; }
+.fp-panel h3 { margin: 0 0 10px; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -.035em; font-weight: 560; }
+.fp-panel-desc { margin: 0 0 22px; color: rgba(255, 255, 255, .78); font-size: 16px; line-height: 1.55; }
+.fp-photo { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; border: 0; border-radius: 6px; background: var(--graphite); cursor: zoom-in; }
+.fp-photo-image { object-fit: cover; filter: var(--img-grade); transition: transform .5s cubic-bezier(.22, 1, .36, 1), filter .3s ease; }
+.fp-photo:hover .fp-photo-image { transform: scale(1.03); filter: var(--img-grade-hover); }
+.fp-photo-tag { position: absolute; top: 12px; left: 12px; padding: 6px 10px; border-radius: 3px; color: var(--white); background: rgba(21, 23, 19, .72); font: 600 10px/1.2 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.fp-photo-zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); background: var(--signal); font-size: 18px; }
+.fp-room { margin-top: 18px; }
+.fp-room-count { margin: 0 0 6px; color: rgba(255, 255, 255, .6); font: 400 12px/1.3 var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.fp-room h4 { margin: 0 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.fp-room p { margin: 0; color: rgba(255, 255, 255, .78); line-height: 1.5; }
+.fp-room .fp-room-specs { margin-top: 8px; color: var(--signal); font-size: 14px; }
+.fp-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.fp-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 4px; background: var(--graphite); cursor: pointer; opacity: .62; transition: opacity .2s ease, border-color .2s ease; }
+.fp-thumb:hover { opacity: .9; }
+.fp-thumb[aria-pressed="true"] { border-color: var(--signal); opacity: 1; }
+.fp-thumb-image { object-fit: cover; filter: var(--img-grade); }
+.fp-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 26px; }
+.fp-more { color: var(--white); }
+.fp-all { min-height: 44px; padding: 0 18px; border: 1px solid var(--signal); border-radius: 999px; color: var(--signal); background: transparent; font-size: 13px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: color .2s ease, background-color .2s ease; }
+.fp-all:hover { color: var(--ink); background: var(--signal); }
+
+/* Gallery dialog */
+.fp-dialog { width: min(1280px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; overflow: hidden; border: 0; border-radius: 8px; color: var(--white); background: var(--ink); }
+.fp-dialog::backdrop { background: rgba(10, 11, 9, .86); }
+.fp-dialog-body { display: grid; grid-template-rows: minmax(0, 1fr) auto; max-height: calc(100dvh - 32px); }
+.fp-dialog-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100dvh - 180px); background: var(--graphite); }
+.fp-dialog-image { object-fit: contain; }
+.fp-dialog-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 24px; padding: 18px 22px; }
+.fp-dialog-copy h3 { margin: 0 0 4px; font-size: 22px; font-weight: 650; letter-spacing: -.01em; }
+.fp-dialog-copy p { margin: 0; color: rgba(255, 255, 255, .78); font-size: 15px; }
+.fp-dialog-copy .fp-dialog-zone { margin-bottom: 6px; color: var(--signal); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+.fp-dialog-count { margin: 0; font: 400 13px/1 var(--font-geist-mono), monospace; letter-spacing: .1em; color: rgba(255, 255, 255, .7); }
+.fp-dialog-nav { display: flex; gap: 8px; }
+.fp-dialog-btn { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; color: var(--white); background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
+.fp-dialog-btn:hover { border-color: var(--signal); color: var(--ink); background: var(--signal); }
+
+@media (max-width: 1000px) {
+  .fp-head { grid-template-columns: minmax(0, 1fr); }
+  .fp-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fp-pin { width: 30px; height: 30px; font-size: 10px; border-width: 1.5px; }
+  .fp-pin-up { font-size: 13px; }
+  .fp-pin-name { display: none; }
+  .fp-zones { flex-wrap: nowrap; margin-inline: -18px; padding: 0 18px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .fp-zones li { flex: 0 0 auto; scroll-snap-align: start; }
+  .fp-zone { white-space: nowrap; }
+  .fp-actions { flex-direction: column; align-items: stretch; }
+  .fp-all { width: 100%; }
+  .fp-dialog { width: 100vw; max-height: 100dvh; border-radius: 0; }
+  .fp-dialog-body { max-height: 100dvh; }
+  .fp-dialog-frame { aspect-ratio: 4 / 3; }
+  .fp-dialog-bar { grid-template-columns: minmax(0, 1fr) auto; padding: 16px; }
+  .fp-dialog-nav { grid-column: 1 / -1; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-pin, .fp-photo-image, .fp-pin-name, .fp-zone, .fp-thumb { transition: none; }
+  .fp-pin:hover, .fp-photo:hover .fp-photo-image { transform: none; }
+}

@@ -310,3 +310,30 @@ export const INTERIOR_GALLERY: Room[] = [
   ROOMS.lobby, ROOMS.crossfit, ROOMS.gym, ROOMS.yoga, ROOMS.cafe, ROOMS.work, ROOMS.lockersW, ROOMS.lockersM, ROOMS.showers,
   ROOMS.recoveryLounge, ROOMS.plunge, ROOMS.hyperbaric, ROOMS.therapy, ROOMS.recoveryShowers,
 ];
+
+/* ---------- Interactive floor plan (/facilities and its three sub-pages) ---------- */
+export type RoomKey = keyof typeof ROOMS;
+/** One numbered zone on the approved ground-floor top view. `x` / `y`: the pin, in % of the image. `rooms`: the
+ *  renders shown when the zone is picked, in order. `href`: the facilities page that covers it. `upstairs`: the zone is
+ *  the second-floor recovery level, reached by these stairs (there is no top view of that floor, so it is one pin). */
+export type FloorZone = { id: string; label: string; description: string; x: number; y: number; rooms: RoomKey[]; href: string; upstairs?: boolean };
+
+export const FLOOR_PLAN = {
+  eyebrow: "Floor plan",
+  title: "Walk the building, room by room.",
+  intro: "The approved ground-floor design from above. Pick a numbered zone to see its rooms; the stairs lead up to the recovery level.",
+  image: "/images/facilities/top view.webp",
+  imageAlt: "Top-down render of the approved BaseCamp CamSur ground floor with its training, changing, café and studio zones",
+  width: 5504,
+  height: 3072,
+  zones: ([
+    { id: "functional", label: "Functional training area", description: "Rigs, plates and open floor for CrossFit-style and HYROX-style work.", x: 19, y: 36, rooms: ["crossfit"], href: "/facilities/training" },
+    { id: "work", label: "Work area", description: "Desks for a planned work area; access details TBC.", x: 41, y: 14, rooms: ["work"], href: "/facilities/lifestyle" },
+    { id: "changing", label: "Lockers & showers", description: "Women's and men's changing rooms with showers.", x: 41, y: 52, rooms: ["lockersW", "lockersM", "showers"], href: "/facilities/lifestyle" },
+    { id: "gym", label: "Strength & cardio floor", description: "Racks, free weights and cardio machines in one open room.", x: 61, y: 42, rooms: ["gym"], href: "/facilities/training" },
+    { id: "cafe", label: "Café bar", description: "A planned counter for coffee and post-session refuels.", x: 63, y: 77, rooms: ["cafe"], href: "/facilities/lifestyle" },
+    { id: "lobby", label: "Lobby & reception", description: "Check in, meet up and wait in the lounge.", x: 80, y: 47, rooms: ["lobby"], href: "/facilities/lifestyle" },
+    { id: "yoga", label: "Yoga studio", description: "A timber-floored studio for yoga, mobility and breathwork.", x: 78, y: 73, rooms: ["yoga"], href: "/facilities/training" },
+    { id: "recovery", label: "Recovery level (upstairs)", description: "The stairs lead to the second floor: lounge, plunge pools, hyperbaric chamber, therapy rooms and showers.", x: 81, y: 21, rooms: ["recoveryLounge", "plunge", "hyperbaric", "therapy", "recoveryShowers"], href: "/facilities/recovery", upstairs: true },
+  ] satisfies FloorZone[]) as FloorZone[],
+};

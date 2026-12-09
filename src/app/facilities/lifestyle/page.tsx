@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FacilityShowcase, { type ShowcaseSlide } from "@/components/facilities/FacilityShowcase";
+import FloorPlan from "@/components/facilities/FloorPlan";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
@@ -37,6 +38,7 @@ export default function FacilitiesLifestylePage() {
       cta={<CtaBand {...FACILITIES_CTA} />}
     >
       <FacilityShowcase slides={slides} label={t("Shared spaces")} />
+      <FloorPlan initial="lobby" />
     </DetailTemplate>
   );
 }

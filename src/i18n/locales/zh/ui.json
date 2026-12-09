@@ -876,5 +876,15 @@
  "Free to create, and your language and settings are kept.": "免费创建，并保存你的语言和设置。",
  "Log in first to send a booking request.": "请先登录再发送预约请求。",
  "Log in first to send your request.": "请先登录再发送你的请求。",
- "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "预约请求需通过会员账户发送，以便我们在账户中为你确认。创建账户免费，完成后会直接回到此表单。"
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "预约请求需通过会员账户发送，以便我们在账户中为你确认。创建账户免费，完成后会直接回到此表单。",
+ "Close gallery": "关闭图库",
+ "Enlarge {title}": "放大{title}",
+ "Floor plan zones": "平面图区域",
+ "Ground floor": "一层",
+ "More about this zone": "了解此区域",
+ "Room gallery": "房间图库",
+ "Room {n} of {count}": "第 {n} 间,共 {count} 间",
+ "Rooms in {zone}": "{zone}内的房间",
+ "Second floor": "二层",
+ "View all {count} rooms": "查看全部 {count} 个房间"
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FacilityShowcase, { type ShowcaseSlide } from "@/components/facilities/FacilityShowcase";
+import FloorPlan from "@/components/facilities/FloorPlan";
 import { statFact } from "@/components/facilities/facts";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
 import { TileSection } from "@/components/sections/InfoSections";
@@ -40,6 +41,7 @@ export default async function FacilitiesTrainingPage() {
       cta={<CtaBand {...FACILITIES_CTA} />}
     >
       <FacilityShowcase slides={slides} label={t("Training floor")} />
+      <FloorPlan initial="functional" />
       <TileSection
         id="planned-fit-out"
         eyebrow={t("Approved design target")}

@@ -298,3 +298,24 @@ export const INTERIOR_GALLERY: Room[] = [
   ROOMS.lobby, ROOMS.crossfit, ROOMS.gym, ROOMS.yoga, ROOMS.cafe, ROOMS.work, ROOMS.lockersW, ROOMS.lockersM, ROOMS.showers,
   ROOMS.recoveryLounge, ROOMS.plunge, ROOMS.hyperbaric, ROOMS.therapy, ROOMS.recoveryShowers,
 ];
+
+/** Interactive na floor plan: parehong mga zone, posisyon, kuwarto at link gaya ng English. */
+export const FLOOR_PLAN: typeof EN.FLOOR_PLAN = {
+  eyebrow: "Floor plan",
+  title: "Libutin ang gusali, kuwarto por kuwarto.",
+  intro: "Ang aprubadong disenyo ng unang palapag mula sa itaas. Pumili ng numero para makita ang mga kuwarto nito; ang hagdan ay papunta sa recovery level.",
+  image: "/images/facilities/top view.webp",
+  imageAlt: "Render mula sa itaas ng aprubadong unang palapag ng BaseCamp CamSur, kasama ang training, changing, café at studio zones",
+  width: 5504,
+  height: 3072,
+  zones: [
+    { id: "functional", label: "Functional training area", description: "Rigs, plates at bukas na sahig para sa CrossFit-style at HYROX-style na training.", x: 19, y: 36, rooms: ["crossfit"], href: "/facilities/training" },
+    { id: "work", label: "Work area", description: "Mga mesa para sa nakaplanong work area; TBC pa ang access details.", x: 41, y: 14, rooms: ["work"], href: "/facilities/lifestyle" },
+    { id: "changing", label: "Lockers at showers", description: "Mga changing room ng babae at lalaki, may showers.", x: 41, y: 52, rooms: ["lockersW", "lockersM", "showers"], href: "/facilities/lifestyle" },
+    { id: "gym", label: "Strength at cardio floor", description: "Racks, free weights at cardio machines sa iisang bukas na kuwarto.", x: 61, y: 42, rooms: ["gym"], href: "/facilities/training" },
+    { id: "cafe", label: "Café bar", description: "Nakaplanong counter para sa kape at pagkain pagkatapos ng session.", x: 63, y: 77, rooms: ["cafe"], href: "/facilities/lifestyle" },
+    { id: "lobby", label: "Lobby at reception", description: "Mag-check in, makipagkita at maghintay sa lounge.", x: 80, y: 47, rooms: ["lobby"], href: "/facilities/lifestyle" },
+    { id: "yoga", label: "Yoga studio", description: "Studio na may sahig na kahoy para sa yoga, mobility at breathwork.", x: 78, y: 73, rooms: ["yoga"], href: "/facilities/training" },
+    { id: "recovery", label: "Recovery level (sa itaas)", description: "Ang hagdan ay papunta sa ikalawang palapag: lounge, plunge pools, hyperbaric chamber, therapy rooms at showers.", x: 81, y: 21, rooms: ["recoveryLounge", "plunge", "hyperbaric", "therapy", "recoveryShowers"], href: "/facilities/recovery", upstairs: true },
+  ],
+};

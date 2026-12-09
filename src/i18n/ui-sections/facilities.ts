@@ -16,6 +16,19 @@ type FacilitiesUi = {
     next: string;
   };
   tabs: { label: string; equipment: string /* "{title} equipment" */ };
+  /** FloorPlan: the numbered top view, the zone panel and the room gallery dialog. */
+  plan: {
+    zones: string;
+    groundFloor: string;
+    upstairs: string;
+    roomsIn: string; // "Rooms in {zone}"
+    room: string; // "Room {n} of {count}"
+    enlarge: string; // "Enlarge {title}"
+    allRooms: string; // "View all {count} rooms"
+    more: string;
+    gallery: string;
+    close: string;
+  };
   recovery: {
     filters: { all: string; launch: string; planned: string };
     filterLabel: string;
@@ -41,6 +54,18 @@ const en: FacilitiesUi = {
     next: "Next room",
   },
   tabs: { label: "Spaces", equipment: "{title} equipment" },
+  plan: {
+    zones: "Floor plan zones",
+    groundFloor: "Ground floor",
+    upstairs: "Second floor",
+    roomsIn: "Rooms in {zone}",
+    room: "Room {n} of {count}",
+    enlarge: "Enlarge {title}",
+    allRooms: "View all {count} rooms",
+    more: "More about this zone",
+    gallery: "Room gallery",
+    close: "Close gallery",
+  },
   recovery: {
     filters: { all: "All", launch: "At launch", planned: "Planned" },
     filterLabel: "Filter recovery modalities by availability",
@@ -75,6 +100,18 @@ const fil: FacilitiesUi = {
     next: "Susunod na kuwarto",
   },
   tabs: { label: "Mga espasyo", equipment: "Equipment sa {title}" },
+  plan: {
+    zones: "Mga zone sa floor plan",
+    groundFloor: "Unang palapag",
+    upstairs: "Ikalawang palapag",
+    roomsIn: "Mga kuwarto sa {zone}",
+    room: "Kuwarto {n} sa {count}",
+    enlarge: "Palakihin ang {title}",
+    allRooms: "Tingnan ang lahat ng {count} kuwarto",
+    more: "Higit pa tungkol sa zone na ito",
+    gallery: "Gallery ng mga kuwarto",
+    close: "Isara ang gallery",
+  },
   recovery: {
     filters: { all: "Lahat", launch: "Sa pagbukas", planned: "Nakaplano" },
     filterLabel: "I-filter ang recovery modalities ayon sa availability",

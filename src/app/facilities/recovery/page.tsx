@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FacilityShowcase, { type ShowcaseSlide } from "@/components/facilities/FacilityShowcase";
+import FloorPlan from "@/components/facilities/FloorPlan";
 import { statFact } from "@/components/facilities/facts";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
 import { ChecklistSection, RowsSection, TileSection } from "@/components/sections/InfoSections";
@@ -49,6 +50,7 @@ export default async function FacilitiesRecoveryPage() {
       cta={<CtaBand {...FACILITIES_CTA} />}
     >
       <FacilityShowcase slides={slides} label={t("Recovery level")} />
+      <FloorPlan initial="recovery" />
       <aside className="fc-recovery-disclaimer" aria-label={t("Medical disclaimer")}>
         <div className="shell"><p>{c.recovery.disclaimer}</p></div>
       </aside>

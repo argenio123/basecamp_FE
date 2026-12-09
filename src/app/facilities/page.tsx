@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { statFact } from "@/components/facilities/facts";
 import { OverviewTemplate } from "@/components/nav/PageTemplates";
+import FloorPlan from "@/components/facilities/FloorPlan";
 import ScheduleExplore from "@/components/schedule/ScheduleExplore";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
@@ -74,6 +75,7 @@ export default async function FacilitiesPage() {
       marquee={false}
       cta={<CtaBand {...FACILITIES_CTA} />}
     >
+      <FloorPlan />
       <ScheduleExplore
         eyebrow={t("Explore the facility")}
         title={t("Train. Recover. Stay.")}
@@ -85,7 +87,6 @@ export default async function FacilitiesPage() {
           return preview ? [{ href, label, summary: t(preview.description), image: preview.image, imageAlt: t(preview.imageAlt) }] : [];
         })}
       />
-
     </OverviewTemplate>
   );
 }
