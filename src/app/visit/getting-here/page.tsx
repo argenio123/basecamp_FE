@@ -8,7 +8,7 @@ import { getSiteContent } from "@/content/get";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
-import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
+import MembersOnly from "@/components/members/MembersOnly";
 
 const PATH = "/visit/getting-here";
 
@@ -50,7 +50,7 @@ export default async function GettingHerePage() {
 
       {/* A week in Pili (4 Dec 2026): sourced ranges for one person, replacing the "to be confirmed" checklist. */}
       {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
-      <MembersOnly kind="prices" preview={safePreview(rows.map((r) => ({ title: r.title })))}>
+      <MembersOnly kind="prices">
       <section id="trip-cost" className="section sd-ev sd-ev-band" aria-labelledby="trip-cost-title">
         <div className="shell">
           <div className="sd-tt-head sd-tt-head-light" data-reveal>

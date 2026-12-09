@@ -15,7 +15,7 @@ import { getSiteContent } from "@/content/get";
 import { PROPOSED_CAMPS } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
-import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
+import MembersOnly from "@/components/members/MembersOnly";
 
 // Metadata from the static visit copy in the page's language (getData; /fil/visit/camps reuses this page, src/i18n/README.md).
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,7 +48,7 @@ export default async function CampsPage() {
         link={{ href: localHref("/visit/groups"), label: CAMPS_WHO.groupsLabel }} />
 
       {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
-      <MembersOnly kind="prices" preview={safePreview(visible.map((i) => ({ title: i.name, detail: i.unit })))}>
+      <MembersOnly kind="prices">
       {packages.length > 0 && (
         <TileSection id="packages" eyebrow={t("Camp packages · Published rates")} title={t("Pick your camp.")} intro={camps?.intro || undefined} items={packages}>
           <p className="ib-actions"><Link className="sd-ev-go sd-ev-go-fill" href={request}>{t("Send a camp request")}</Link></p>

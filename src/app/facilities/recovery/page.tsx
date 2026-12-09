@@ -12,7 +12,7 @@ import { PROPOSED_ACCESS_HOURS, PROPOSED_AGES, PROPOSED_RECOVERY, PROPOSED_SAFET
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
-import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
+import MembersOnly from "@/components/members/MembersOnly";
 
 export const metadata: Metadata = {
   title: "Recovery level",
@@ -54,7 +54,7 @@ export default async function FacilitiesRecoveryPage() {
       </aside>
 
       {/* Members only (9 Dec 2026, owner): recovery prices need a log-in. */}
-      <MembersOnly kind="prices" preview={safePreview([{ title: t("Single session"), detail: single?.unit }, { title: t("Five-session bundle"), detail: bundle?.unit }, { title: t("Premium membership") }])}>
+      <MembersOnly kind="prices">
       <RowsSection
         layout="split"
         id="access-pricing"

@@ -9,7 +9,7 @@ import { getSiteContent } from "@/content/get";
 import { alternatesFor } from "@/i18n/paths";
 import { t } from "@/i18n/server";
 import "./price-guide.css";
-import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
+import MembersOnly from "@/components/members/MembersOnly";
 
 const PATH = "/membership/price-guide";
 const AUDIENCE_INTRO = "Every price beyond the monthly tiers in one place: class packs, day passes and open gym, yoga, recovery, camps, and team bookings, each with its full details.";
@@ -36,7 +36,7 @@ export default async function PriceGuidePage() {
       </>}
     >
       {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
-      <MembersOnly kind="prices" preview={safePreview(otherGroups.map((g) => ({ title: g.title, detail: g.items.filter((i) => i.visible).slice(0, 3).map((i) => i.name).join(" · ") })))}>
+      <MembersOnly kind="prices">
       <FromPrices id="from-prices" groups={otherGroups} disclaimer={recovery.disclaimer} eyebrow={t("Price guide")} title={t("Passes, recovery and more.")} intro={t(AUDIENCE_INTRO)} />
       <StayPicker id="price-per-day" groups={pricing.groups} />
       </MembersOnly>

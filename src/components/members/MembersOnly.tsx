@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { currentMemberId } from "@/lib/members/session";
-import MembersOnlyPanel, { type MembersOnlyKind, type MembersOnlyPreview } from "./MembersOnlyPanel";
+import MembersOnlyPanel, { type MembersOnlyKind } from "./MembersOnlyPanel";
 
 // Members-only content (9 Dec 2026, owner): logged out, a visitor sees the membership tier prices, the founding offer
 // and the booking page, but not the other prices (price guide, recovery, camps, trip costs, FAQ and guide answers that
@@ -8,19 +8,18 @@ import MembersOnlyPanel, { type MembersOnlyKind, type MembersOnlyPreview } from 
 //
 // The check runs on the server, inside <Suspense>, so the static page holds only the placeholder and a logged-out
 // visitor's page never contains the hidden content at all (not even in the page source): `children` are rendered only
-// for a signed-in member. `preview` names what the section holds (no prices), so the panel describes it instead of
-// standing empty. scripts/check-members-only.mjs fails the build if a hidden price reaches a logged-out page.
+// for a signed-in member. The panel says why to log in (MembersOnlyPanel.tsx). scripts/check-members-only.mjs fails the build if a hidden price reaches a logged-out page.
 
-async function Gate({ children, kind, compact, preview }: { children: ReactNode; kind: MembersOnlyKind; compact: boolean; preview?: readonly MembersOnlyPreview[] }) {
+async function Gate({ children, kind, compact }: { children: ReactNode; kind: MembersOnlyKind; compact: boolean }) {
   const memberId = await currentMemberId();
-  return memberId ? <>{children}</> : <MembersOnlyPanel kind={kind} compact={compact} preview={preview} />;
+  return memberId ? <>{children}</> : <MembersOnlyPanel kind={kind} compact={compact} />;
 }
 
 /** Shows `children` to a signed-in member, and a log-in panel (or, `compact`, one line) to everyone else. */
-export default function MembersOnly({ children, kind = "prices", compact = false, preview }: { children: ReactNode; kind?: MembersOnlyKind; compact?: boolean; preview?: readonly MembersOnlyPreview[] }) {
+export default function MembersOnly({ children, kind = "prices", compact = false }: { children: ReactNode; kind?: MembersOnlyKind; compact?: boolean }) {
   return (
     <Suspense fallback={<div className={compact ? "mo-wait mo-wait--compact" : "mo-wait"} aria-hidden="true" />}>
-      <Gate kind={kind} compact={compact} preview={preview}>{children}</Gate>
+      <Gate kind={kind} compact={compact}>{children}</Gate>
     </Suspense>
   );
 }
@@ -34,9 +33,4 @@ export function quotesPrice(text: string): boolean {
  *  description). Splits on sentence ends in Latin and CJK scripts. */
 export function withoutPrices(text: string): string {
   return text.split(/(?<=[.!?。！？])\s*/).filter((sentence) => !quotesPrice(sentence)).join(" ").trim();
-}
-
-/** A preview line's detail must never carry a price: drop it if it does. */
-export function safePreview(items: readonly MembersOnlyPreview[]): MembersOnlyPreview[] {
-  return items.filter((i) => i.title.trim()).map((i) => ({ title: i.title, detail: i.detail && !quotesPrice(i.detail) ? i.detail : undefined }));
 }

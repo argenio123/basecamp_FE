@@ -9,7 +9,7 @@ import { PROPOSED_OPENING_DATE } from "@/data/proposed";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
 import { getUi, localHref, t } from "@/i18n/server";
-import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
+import MembersOnly from "@/components/members/MembersOnly";
 
 const PATH = "/schedule/timetable";
 
@@ -35,13 +35,6 @@ export default async function TimetablePage() {
     return { ...slot, zone: programme?.spaces[0]?.label, level: programme?.level.split(":")[0] };
   });
 
-  // What the hidden timetable holds, for the log-in panel: each session category with a few of its classes (no times).
-  const categories = [...new Set(s.timetable.map((slot) => slot.category))];
-  const timetablePreview = safePreview(categories.map((cat) => ({
-    title: SLOT_CATEGORY_LABEL[cat].replace(/^[^\p{L}\p{N}]+/u, ""),
-    detail: [...new Set(s.timetable.filter((slot) => slot.category === cat).map((slot) => slot.title))].slice(0, 3).join(" · "),
-  })));
-
   return (
     <DetailTemplate
       path={PATH}
@@ -50,7 +43,7 @@ export default async function TimetablePage() {
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
     >
       {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
-      <MembersOnly kind="timetable" preview={timetablePreview}>
+      <MembersOnly kind="timetable">
       <section className="section sd-band sd-tt" id="timetable">
         <div className="shell">
           <div className="sd-tt-head" data-reveal>

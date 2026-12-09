@@ -12,7 +12,7 @@ import { fmt } from "@/i18n/ui";
 import { RACE_UI } from "@/i18n/ui-sections/races";
 import { pesoLabel } from "@/lib/bookings/types";
 import "@/styles/race-pages.css";
-import MembersOnly, { safePreview, withoutPrices } from "@/components/members/MembersOnly";
+import MembersOnly, { withoutPrices } from "@/components/members/MembersOnly";
 
 type Params = { slug: string };
 
@@ -89,7 +89,7 @@ export default async function RacePage({ params }: { params: Promise<Params> }) 
         image="/images/schedule/generated/gym-competition-night.webp" imageAlt={event.title} />
 
       {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
-      <MembersOnly kind="events" preview={safePreview([...facts.map((f) => ({ title: f.label })), { title: p.includedTitle }, { title: p.nextDates }])}>
+      <MembersOnly kind="events">
       <section className="section rc-facts" aria-labelledby="rc-facts-title">
         <div className="shell">
           <div className="rc-head" data-reveal>
