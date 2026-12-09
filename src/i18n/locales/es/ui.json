@@ -886,5 +886,10 @@
  "Room {n} of {count}": "Sala {n} de {count}",
  "Rooms in {zone}": "Salas en {zone}",
  "Second floor": "Segunda planta",
- "View all {count} rooms": "Ver las {count} salas"
+ "View all {count} rooms": "Ver las {count} salas",
+ "Log in to see the weekly training plan.": "Inicia sesión para ver el plan de entrenamiento semanal.",
+ "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "Una semana de ejemplo para cada clase de estación, en tres niveles, se muestra a los miembros: crear una cuenta es gratis.",
+ "A sample week for this class at Starter, Regular and Race prep level.": "Una semana de ejemplo para esta clase en nivel Inicial, Regular y Preparación para la carrera.",
+ "Which days to train, rest and recover around the class.": "Qué días entrenar, descansar y recuperarte alrededor de la clase.",
+ "The strength, cardio and mobility work that supports this station.": "El trabajo de fuerza, cardio y movilidad que apoya esta estación."
 }

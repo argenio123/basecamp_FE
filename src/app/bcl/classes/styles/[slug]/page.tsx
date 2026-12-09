@@ -10,7 +10,7 @@ const route = localizedRoute("bcl", "/classes/styles/*", en);
 export default route.Page;
 export { generateStaticParams } from "@/app/classes/styles/[slug]/page";
 // Segment config is read statically, so it is repeated here rather than re-exported (same values as English).
-export const ensureStatic = "navigation";
+// No ensureStatic since 9 Dec 2026: the weekly plan is members-only and checked per request (MembersOnly), as in English.
 export const instant = false;
 
 // localizedRoute() builds alternates from its fixed path; this route's canonical/hreflang need the real slug.

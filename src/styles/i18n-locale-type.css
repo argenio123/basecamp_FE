@@ -413,19 +413,6 @@ html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .pr-dev-gains .pr-dev-outcom
 html:is([lang="es"], [lang="pt"])[data-route="page"] main .pr-dev-continue h2 { font-size: clamp(41.36px, 5.64vw, 90.24px) !important; }
 html[lang="ru"][data-route="page"] main .pr-dev-continue h2 { font-size: clamp(39.6px, 5.4vw, 86.4px) !important; }
 html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"])[data-route="page"] main .pr-dev-continue h2 { font-size: clamp(37.84px, 5.16vw, 82.56px) !important; }
-html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .pr-guide-table caption { letter-spacing: .084em; }
-html:is([lang="es"], [lang="pt"]) .pr-guide-table caption { letter-spacing: .105em; }
-html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .pr-guide-table caption { letter-spacing: 0; }
-html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .pr-guide-table thead th { letter-spacing: .084em; }
-html:is([lang="es"], [lang="pt"]) .pr-guide-table thead th { letter-spacing: .105em; }
-html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .pr-guide-table thead th { letter-spacing: 0; }
-html:not([lang="en"]) .pr-guide-table tbody th { letter-spacing: -.01em; }
-html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .pr-guide-num { letter-spacing: .096em; }
-html:is([lang="es"], [lang="pt"]) .pr-guide-num { letter-spacing: .12em; }
-html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .pr-guide-num { letter-spacing: 0; }
-@media (max-width: 760px) { html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .pr-guide-table td::before { letter-spacing: .084em; } }
-@media (max-width: 760px) { html:is([lang="es"], [lang="pt"]) .pr-guide-table td::before { letter-spacing: .105em; } }
-@media (max-width: 760px) { html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .pr-guide-table td::before { letter-spacing: 0; } }
 html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .pr-dev-specs dt { letter-spacing: .12em; }
 html:is([lang="es"], [lang="pt"]) .pr-dev-specs dt { letter-spacing: .15em; }
 html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .pr-dev-specs dt { letter-spacing: 0; }

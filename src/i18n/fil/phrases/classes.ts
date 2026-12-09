@@ -46,16 +46,30 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   "Three planned ways in: a beginner on-ramp, group sessions, and open gym. Final formats, coaches and times are TBC.":
     "Tatlong nakaplanong paraan: beginner on-ramp, group sessions at open gym. TBC pa ang final format, coach at oras.",
   "Request a first session": "Mag-request ng unang session",
-  // ---------- /classes "Station classes at a glance" (StationGuide.tsx) + class-page specs line ----------
-  "Station classes at a glance": "Mga station class sa isang tingin",
-  "Pick your station.": "Piliin ang station mo.",
-  "Each station class runs 45–60 minutes, with proposed times on the timetable. Coaches and loads are TBC. Listed intensity is Moderate → High or High.":
-    "Tumatagal nang 45–60 minuto ang bawat station class, at nasa timetable ang panukalang oras. TBC pa ang coach at load. Ang nakalistang intensity ay Katamtaman → Mataas o Mataas.",
-  "Every station class runs 45–60 minutes.":
-    "Tumatagal nang 45–60 minuto ang bawat station class.",
+  // ---------- Class-page specs line ----------
   "Station": "Station",
   "Format": "Format",
   "Length": "Haba",
   "Level": "Level",
   "Intensity": "Intensity",
+  // ---------- Class pages: movement guide and sample week (src/app/classes/styles/[slug]/page.tsx) ----------
+  "Movement guide": "Gabay sa galaw",
+  "{name}, step by step": "{name}, hakbang-hakbang",
+  "Four steps to a clean rep. The movement standard for each session is confirmed in class.":
+    "Apat na hakbang para sa malinis na rep. Kinukumpirma sa klase ang movement standard ng bawat session.",
+  "Watch for": "Bantayan",
+  "Weekly training plan": "Lingguhang training plan",
+  "A sample week around {name}": "Halimbawang linggo kasama ang {name}",
+  "Pick your level to see how this class fits a week of training. Adjust it to how you feel, and ease off when you are sore or new to training.":
+    "Piliin ang level mo para makita kung paano umaangkop ang klaseng ito sa isang linggong training. Iayon ito sa pakiramdam mo, at magdahan-dahan kapag masakit ang katawan o bago ka pa lang sa training.",
+  "A suggested plan, not the timetable: class days and times are on the members' timetable. If you have an injury or a health condition, check with a doctor first.":
+    "Mungkahing plano ito, hindi ang timetable: nasa timetable ng members ang araw at oras ng klase. Kung may injury o kondisyon sa kalusugan, kumonsulta muna sa doktor.",
+  "Training level": "Training level",
+  // ---------- Class pages: "at a glance" band (ClassFactsBand.tsx) ----------
+  "Room": "Kuwarto",
+  "Planned kit": "Planong kit",
+  "After class": "Pagkatapos ng klase",
+  "Where you'll train.": "Kung saan ka magte-train.",
+  "Where it runs": "Saan ito ginaganap",
+  "See it on the floor plan": "Tingnan sa floor plan",
 };

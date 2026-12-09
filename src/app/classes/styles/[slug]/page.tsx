@@ -2,17 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ClassesEditorialHero from "@/components/programs/ClassesEditorialHero";
+import MembersOnly from "@/components/members/MembersOnly";
+import ClassFactsBand from "@/components/programs/ClassFactsBand";
 import GainList from "@/components/programs/GainList";
+import MovementGuide from "@/components/programs/MovementGuide";
 import StyleSteps from "@/components/programs/StyleSteps";
+import WeeklyPlan from "@/components/programs/WeeklyPlan";
 import { stepImage } from "@/data/workout-details";
 import { WORKOUT_TYPES } from "@/data/workout-types";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
-import { localHref, t } from "@/i18n/server";
+import { getLocale, localHref, t } from "@/i18n/server";
+import { fmt } from "@/i18n/ui";
+import { FACILITIES_UI } from "@/i18n/ui-sections/facilities";
+import { SCHEDULE_UI } from "@/i18n/ui-sections/schedule";
 
 type Params = { slug: string };
 
-export const ensureStatic = "navigation";
+// No ensureStatic: the weekly plan is members-only and reads the log-in cookie per request (MembersOnly, 9 Dec 2026).
 export const instant = false;
 
 export function generateStaticParams(): Params[] {
@@ -30,7 +37,8 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
   const { slug } = await params;
   // Strings in the request locale (src/i18n/fil/data/workout-*.ts); slugs, images and order are the English ones.
   const { WORKOUT_TYPES } = getData("workout-types");
-  const { WORKOUT_DETAILS } = getData("workout-details");
+  const { CLASS_SPACE, CLASS_SPACE_COMMON, MOVEMENT_GUIDES, WEEKLY_PLAN, WORKOUT_DETAILS } = getData("workout-details");
+  const { ROOMS } = getData("facilities");
   const style = WORKOUT_TYPES.find((item) => item.slug === slug);
   if (!style) notFound();
 
@@ -41,6 +49,18 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
   const ALL_STYLES = { href: localHref("/classes#workout-types"), label: t("All training styles") };
   const detail = WORKOUT_DETAILS[style.slug];
   const station = String(currentIndex + 1).padStart(2, "0");
+  const guide = MOVEMENT_GUIDES[style.slug];
+  const space = CLASS_SPACE[style.slug];
+  // Sample week: Monday to Sunday, the class name and the station's strength focus filled in.
+  const weekdays = SCHEDULE_UI[getLocale()].timetable.weekdayShort;
+  const dayNames = [weekdays.Mon, weekdays.Tue, weekdays.Wed, weekdays.Thu, weekdays.Fri, weekdays.Sat, weekdays.Sun];
+  const fill = (text: string) => fmt(text, { station: style.title, strength: guide?.strength ?? "" });
+  const planLevels = WEEKLY_PLAN.levels.map((level) => ({
+    id: level.id,
+    label: level.label,
+    summary: level.summary,
+    days: level.days.map((d, i) => ({ day: dayNames[i], kind: d.kind, kindLabel: WEEKLY_PLAN.kinds[d.kind], title: fill(d.title), detail: fill(d.detail) })),
+  }));
   const requestHref = localHref(`/schedule/book?service=class&item=${encodeURIComponent(style.slug)}`);
 
   return (
@@ -81,12 +101,29 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
         <StyleSteps className={style.shortTitle} caption={t("Illustrative session view · {name}", { name: style.shortTitle })} steps={style.session.map((title, i) => ({ title, body: detail?.steps[i] ?? "", image: stepImage(style.slug, i) }))} />
       </section>
 
+      {guide && <MovementGuide slug={style.slug} name={style.title} guide={guide} />}
+
       <section className="section pr-dev-gains" aria-labelledby="pr-dev-gains-title">
         <div className="shell">
           <p className="pr-dev-label pr-dev-gains-label" id="pr-dev-gains-title" data-reveal>{t("Session focus")}</p>
           <GainList gains={style.outcomes.map((title, i) => ({ title, detail: detail?.gains[i] }))} />
         </div>
       </section>
+
+      {/* Members only (owner, 9 Dec 2026): logged out, the log-in panel shows instead and the plan is not in the HTML. */}
+      <MembersOnly kind="plan">
+        <WeeklyPlan
+        eyebrow={t("Weekly training plan")}
+        title={t("A sample week around {name}", { name: style.title })}
+        intro={t("Pick your level to see how this class fits a week of training. Adjust it to how you feel, and ease off when you are sore or new to training.")}
+        note={t("A suggested plan, not the timetable: class days and times are on the members' timetable. If you have an injury or a health condition, check with a doctor first.")}
+        tabsLabel={t("Training level")}
+        levels={planLevels}
+        />
+      </MembersOnly>
+
+      {/* Light band between the plan (dark log-in panel when logged out) and the dark "Ask about" band. */}
+      {space && <ClassFactsBand station={station} room={ROOMS[space.room]} floor={FACILITIES_UI[getLocale()].plan.groundFloor} kit={space.kit} changing={CLASS_SPACE_COMMON.changing} after={CLASS_SPACE_COMMON.after} />}
 
       <section className="section pr-dev-ask" aria-labelledby="pr-dev-ask-title">
         <div className="shell">

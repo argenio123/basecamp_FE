@@ -1,7 +1,7 @@
 // Filipino draft of src/data/workout-details.ts. Statement lines keep the English limit of ≤27 characters per line
 // (headline size). Zone hrefs, images and sizes are identical to the English file. stepImage() has no text: use the
 // English module.
-import type { WorkoutDetail } from "@/data/workout-details";
+import type { ClassSpace, MovementGuide, PlanDay, PlanKind, PlanLevel, WorkoutDetail } from "@/data/workout-details";
 
 const TRAINING_ZONE = { title: "Mga training zone", href: "/facilities/training", image: "/images/facilities/facility-render-a1-2.jpg", imageAlt: "Render ng training building ng BaseCamp CamSur", width: 1807, height: 802 };
 const OUTDOOR_ZONE = { title: "Outdoor training facility", href: "/facilities/training", image: "/images/facilities/facility-landscape.jpg", imageAlt: "Ang open-air training field sa tabi ng BaseCamp CamSur", width: 1920, height: 1080 };
@@ -103,4 +103,151 @@ export const WORKOUT_DETAILS: Record<string, WorkoutDetail> = {
     ],
     zone: TRAINING_ZONE,
   },
+};
+
+/* ---------- Mga movement guide ---------- */
+export const MOVEMENT_GUIDES: Record<string, MovementGuide> = {
+  "skierg-conditioning": {
+    steps: [
+      { title: "Umabot nang mataas", cue: "Tumayo nang isang braso ang layo sa makina, mataas ang handles, tuwid ang braso at bahagyang nakabaluktot ang tuhod." },
+      { title: "Hila at hinge", cue: "Ibaba ang handles gamit ang likod habang naka-hinge ang balakang. Nananatiling tuwid ang braso." },
+      { title: "Tapusin nang mababa", cue: "Lumampas ang kamay sa balakang, dibdib sa ibabaw ng tuhod, bigat sa sakong." },
+      { title: "Braso muna pabalik", cue: "Hayaang tumaas ang handles, saka tumayo nang tuwid at umabot para sa susunod na hila." },
+    ],
+    watch: ["Maagang pagbaluktot ng braso: humila mula sa likod, hindi sa biceps.", "Pag-squat imbes na hinge: paatras ang balakang at bahagya lang ang baluktot ng tuhod."],
+    strength: "Lakas ng likod at core",
+  },
+  "sled-push": {
+    steps: [
+      { title: "Hawak at sandal", cue: "Kamay sa poles, tuwid ang braso, mababa ang balakang. Sumandal hanggang sa sled na ang may bigat mo." },
+      { title: "Isang tuwid na linya", cue: "Ulo, balakang at sakong sa likod sa iisang linya; patag ang likod at nakatingin sa lane." },
+      { title: "Itulak ang tuhod", cue: "Maiikli at mabibilis na hakbang: itulak pabalik ang sahig at idaan ang tuhod sa ilalim ng balakang." },
+      { title: "Lampasan ang linya", cue: "Manatiling mababa sa buong distansya at tumayo lang kapag nakalampas na ang sled sa linya." },
+    ],
+    watch: ["Pagtaas ng balakang, na ginagawang buhat ang tulak.", "Mahahaba at mabagal na hakbang na nagpapahinto sa sled."],
+    strength: "Lakas ng binti",
+  },
+  "sled-pull": {
+    steps: [
+      { title: "Brace nang mababa", cue: "Magkaiba ang puwesto ng paa, nakabaluktot ang tuhod, mahigpit ang core; tuwid ang lubid mula sled hanggang kamay." },
+      { title: "Umabot nang mahaba", cue: "Iabot ang isang kamay sa lubid habang hawak ng isa ang tensiyon sa balakang." },
+      { title: "Hilahin sa balakang", cue: "Itulak pabalik ang siko at hilahin ang lubid hanggang balakang, saka umabot gamit ang kabilang kamay." },
+      { title: "Umatras at ulitin", cue: "Kapag naubusan ng espasyo, umatras at itabi ang nahilang lubid." },
+    ],
+    watch: ["Pagtayo nang tuwid: manatiling mababa para magtulungan ang binti at likod.", "Pagkagusot ng lubid sa paa: ilayo ang tumpok sa daraanan mo."],
+    strength: "Lakas ng likod at kapit",
+  },
+  "burpee-broad-jumps": {
+    steps: [
+      { title: "Dibdib sa sahig", cue: "Kamay sa sahig, paa paatras, at bumaba hanggang dumikit ang dibdib sa sahig." },
+      { title: "Paa sa kamay", cue: "Itulak pataas at italon ang dalawang paa sa ilalim ng balakang, lumapag sa mababang squat." },
+      { title: "Tumalon pasulong", cue: "Iduyan ang braso at tumalon pasulong gamit ang dalawang paa; sa balakang galing ang layo." },
+      { title: "Lumapag nang malambot", cue: "Lumapag sa dalawang paa nang nakabaluktot ang tuhod, saka ilapag ang kamay para sa susunod na rep." },
+    ],
+    watch: ["Paglapag nang tuwid ang binti: ibaluktot ang tuhod para saluhin ang talon.", "Paglapag ng kamay nang malayo sa paa, na nagpapahaba sa susunod na rep."],
+    strength: "Lakas ng binti at core",
+  },
+  rowing: {
+    steps: [
+      { title: "Ang catch", cue: "Patayo ang lulod, tuwid ang braso, bahagyang nakahilig pasulong mula sa balakang." },
+      { title: "Binti muna", cue: "Itulak gamit ang paa habang tuwid ang braso at binti ang gumagawa." },
+      { title: "Ang finish", cue: "Bahagyang sumandal pabalik at hilahin ang handle sa ibabang tadyang, lampas sa katawan ang siko." },
+      { title: "Bumalik nang sunod-sunod", cue: "Braso palayo, katawan pasulong, saka ibaluktot ang tuhod at dumulas pabalik sa catch." },
+    ],
+    watch: ["Paghila gamit ang braso bago matapos ang binti.", "Pagbaluktot ng tuhod bago makalampas ang handle pabalik."],
+    strength: "Lakas ng binti at likod",
+  },
+  "farmers-carry": {
+    steps: [
+      { title: "Hinge para bumuhat", cue: "Handles sa tabi ng paa: balakang paatras, patag ang likod, mahigpit na hawak at tumayo gamit ang binti." },
+      { title: "Tumayo nang tuwid", cue: "Baba ang balikat, tadyang sa ibabaw ng balakang, tuwid ang braso sa tagiliran." },
+      { title: "Maiikli at mabilis na hakbang", cue: "Maglakad nang maiikling hakbang, hindi gumagalaw ang handles at nakatingin sa harap." },
+      { title: "Ibaba nang kontrolado", cue: "Huminto, mag-hinge gaya ng pagbuhat, at ilapag ang handles sa halip na ibagsak." },
+    ],
+    watch: ["Pagkiling sa isang tabi o pagtaas ng balikat.", "Pagbaluktot ng likod sa pagbuhat o paglapag ng handles."],
+    strength: "Lakas ng kapit at core",
+  },
+  "sandbag-lunges": {
+    steps: [
+      { title: "Bag sa balikat", cue: "Ipatong ang bag sa itaas na likod, hawak ito ng kamay, nakataas ang dibdib." },
+      { title: "Humakbang pasulong", cue: "Humakbang nang mahaba at ilapag nang patag ang paa sa harap, kasinlapad ng balakang mula sa paa sa likod." },
+      { title: "Ibaba ang tuhod sa likod", cue: "Bumaba nang diretso hanggang dumikit sa sahig ang tuhod sa likod; halos patayo ang lulod sa harap." },
+      { title: "Itulak pataas", cue: "Itulak gamit ang paa sa harap para tumayo, saka humakbang gamit ang kabilang binti." },
+    ],
+    watch: ["Pagbagsak papasok ng tuhod sa harap: panatilihin ito sa gitna ng paa.", "Pagyuko sa ilalim ng bag: panatilihing tuwid ang katawan."],
+    strength: "Lakas ng isang binti",
+  },
+  "wall-balls": {
+    steps: [
+      { title: "Bola sa dibdib", cue: "Humarap sa pader nang isang braso ang layo, kasinlapad ng balikat ang paa, hawak ang bola sa dibdib." },
+      { title: "Squat hanggang lalim", cue: "Umupo hanggang bumaba ang balakang sa ilalim ng tuhod, siko sa ilalim ng bola." },
+      { title: "Itulak at ihagis", cue: "Tumayo nang malakas at gamitin ang tulak na iyon para ihagis ang bola sa target." },
+      { title: "Saluhin at bumaba", cue: "Saluhin ang bola nang mataas at sabayan ito pababa sa susunod na squat." },
+    ],
+    watch: ["Paghagis gamit lang ang braso: ang binti ang nagpapalipad sa bola.", "Paghinto sa itaas sa pagitan ng reps: saluhin at diretso sa squat."],
+    strength: "Lakas sa squat at balikat",
+  },
+};
+
+/* ---------- Lingguhang training plan ---------- */
+const REST: PlanDay = { kind: "rest", title: "Pahinga", detail: "Maglakad o mag-stretch nang magaan." };
+const RECOVERY: PlanDay = { kind: "recovery", title: "Recovery", detail: "Sauna at ice bath, o buong araw na pahinga." };
+
+export const WEEKLY_PLAN: { levels: PlanLevel[]; kinds: Record<PlanKind, string> } = {
+  levels: [
+    {
+      id: "starter", label: "Starter", summary: "Dalawang klase at isang magaan na session: para sa unang buwan mo.",
+      days: [
+        { kind: "class", title: "Klase ng {station}", detail: "Alamin ang mga hakbang, saka isang magaan na unang block." },
+        REST,
+        { kind: "mobility", title: "Mobility", detail: "20 minuto para sa balakang, likod at balikat." },
+        { kind: "class", title: "Klase ng {station}", detail: "Ang main sets sa tuloy-tuloy na effort." },
+        REST,
+        { kind: "cardio", title: "Magaang cardio", detail: "30 minuto sa bilis na kaya mo pang makipag-usap." },
+        RECOVERY,
+      ],
+    },
+    {
+      id: "regular", label: "Regular", summary: "Tatlong klase at isang strength day: para sa tuloy-tuloy na pag-usad.",
+      days: [
+        { kind: "class", title: "Klase ng {station}", detail: "Technique, saka ang main sets." },
+        { kind: "strength", title: "{strength}", detail: "Gym session na sumusuporta sa station." },
+        { kind: "cardio", title: "Magaang cardio", detail: "30 hanggang 40 minuto sa bilis na kaya mong makipag-usap." },
+        { kind: "class", title: "Klase ng {station}", detail: "Intervals sa mas mabigat na effort." },
+        REST,
+        { kind: "class", title: "Isa pang station class", detail: "Ipares ang station na ito sa isa pa." },
+        RECOVERY,
+      ],
+    },
+    {
+      id: "race", label: "Race prep", summary: "Tatlong klase at dalawang training day: para sa mga linggo bago ang race.",
+      days: [
+        { kind: "class", title: "Klase ng {station}", detail: "Technique at race-pace sets." },
+        { kind: "cardio", title: "Run intervals", detail: "Maiikling ulit sa race pace na may buong pahinga." },
+        { kind: "strength", title: "{strength}", detail: "Mas mabibigat na set, mas kaunting reps." },
+        { kind: "class", title: "Klase ng {station}", detail: "Mas mahahabang set, mas maiikling pahinga." },
+        { kind: "mobility", title: "Mobility", detail: "20 minuto, saka magaang jog." },
+        { kind: "class", title: "Station circuit", detail: "Takbo sa pagitan ng mga station sa race effort." },
+        RECOVERY,
+      ],
+    },
+  ],
+  kinds: { class: "Klase sa BaseCamp", strength: "Strength", cardio: "Cardio", mobility: "Mobility", recovery: "Recovery", rest: "Pahinga" },
+};
+
+/* ---------- Kung saan ginaganap ang bawat klase ---------- */
+export const CLASS_SPACE: Record<string, ClassSpace> = {
+  "skierg-conditioning": { room: "gym", kit: "4 SkiErg sa cardio line" },
+  "sled-push": { room: "crossfit", kit: "4 competition sled at custom na 25 m push track" },
+  "sled-pull": { room: "crossfit", kit: "4 competition sled na may pull rope" },
+  "burpee-broad-jumps": { room: "crossfit", kit: "Walang equipment: ang bukas na sahig ng functional area" },
+  rowing: { room: "gym", kit: "8 Concept2 RowErg" },
+  "farmers-carry": { room: "crossfit", kit: "4 pares ng farmers-carry handles" },
+  "sandbag-lunges": { room: "crossfit", kit: "8 sandbag (10, 20 at 30 kg)" },
+  "wall-balls": { room: "crossfit", kit: "20 wall ball (6 hanggang 14 kg)" },
+};
+
+export const CLASS_SPACE_COMMON = {
+  changing: "Lockers at showers sa unang palapag, mula sa pagbubukas.",
+  after: "Sauna at ice bath, mula sa pagbubukas.",
 };

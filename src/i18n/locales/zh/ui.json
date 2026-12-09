@@ -886,5 +886,10 @@
  "Room {n} of {count}": "第 {n} 间,共 {count} 间",
  "Rooms in {zone}": "{zone}内的房间",
  "Second floor": "二层",
- "View all {count} rooms": "查看全部 {count} 个房间"
+ "View all {count} rooms": "查看全部 {count} 个房间",
+ "Log in to see the weekly training plan.": "登录即可查看每周训练计划。",
+ "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "每个站点课程的三个级别示例周仅向会员展示:创建账户免费。",
+ "A sample week for this class at Starter, Regular and Race prep level.": "本课程在入门、常规和赛前准备三个级别的示例周。",
+ "Which days to train, rest and recover around the class.": "围绕课程,哪些天训练、休息和恢复。",
+ "The strength, cardio and mobility work that supports this station.": "支持本站点的力量、有氧和灵活性训练。"
 }

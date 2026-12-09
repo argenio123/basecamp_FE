@@ -886,5 +886,10 @@
  "Room {n} of {count}": "Помещение {n} из {count}",
  "Rooms in {zone}": "Помещения: {zone}",
  "Second floor": "Второй этаж",
- "View all {count} rooms": "Все помещения ({count})"
+ "View all {count} rooms": "Все помещения ({count})",
+ "Log in to see the weekly training plan.": "Войдите, чтобы увидеть недельный план тренировок.",
+ "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "Пример недели для каждого занятия на станции, на трёх уровнях, доступен участникам: создать аккаунт бесплатно.",
+ "A sample week for this class at Starter, Regular and Race prep level.": "Пример недели для этого занятия на уровнях «Начальный», «Регулярный» и «Подготовка к старту».",
+ "Which days to train, rest and recover around the class.": "В какие дни тренироваться, отдыхать и восстанавливаться вокруг занятия.",
+ "The strength, cardio and mobility work that supports this station.": "Силовая, кардио- и мобильная работа, которая поддерживает эту станцию."
 }

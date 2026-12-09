@@ -886,5 +886,10 @@
  "Room {n} of {count}": "Kwarto {n} sa {count}",
  "Rooms in {zone}": "Mga kwarto sa {zone}",
  "Second floor": "Ikaduhang andana",
- "View all {count} rooms": "Tan-awa ang tanang {count} ka kwarto"
+ "View all {count} rooms": "Tan-awa ang tanang {count} ka kwarto",
+ "Log in to see the weekly training plan.": "Mag-log in aron makita ang semanal nga training plan.",
+ "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "Ang pananglitan nga semana sa matag station class, sa tulo ka level, makita sa mga member: libre ang paghimo og account.",
+ "A sample week for this class at Starter, Regular and Race prep level.": "Pananglitan nga semana para niining klase sa Starter, Regular ug Race prep nga level.",
+ "Which days to train, rest and recover around the class.": "Unsang mga adlaw mag-train, mopahulay ug mo-recover palibot sa klase.",
+ "The strength, cardio and mobility work that supports this station.": "Ang strength, cardio ug mobility nga nagsuporta niining station."
 }

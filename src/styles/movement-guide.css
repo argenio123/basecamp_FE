@@ -1,0 +1,103 @@
+/* Class pages: the illustrated movement guide (MovementGuide.tsx, pr-move-*) and the sample week (WeeklyPlan.tsx,
+   pr-week-*). Both sit on white between the ink "How a session runs" band, the bone "Session focus" band and the ink
+   "Ask about" band, so the page keeps alternating. */
+
+/* ---------- Movement guide ---------- */
+.pr-move { background: var(--white); color: var(--ink); }
+.pr-move-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; gap: 0 56px; margin-bottom: clamp(32px, 4vw, 56px); }
+.pr-move-head .pr-dev-label { grid-column: 1 / -1; }
+.pr-move-head h2 { margin: 0; }
+.pr-move-intro { margin: 0; color: var(--graphite); font-size: 17px; line-height: 1.55; }
+.pr-move-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin: 0; padding: 0; list-style: none; counter-reset: move; }
+.pr-move-step { min-width: 0; }
+.pr-move-art { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--bone); }
+.pr-move-figure { display: block; width: 100%; height: 100%; }
+.pr-move-num { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 999px; color: var(--signal); background: var(--ink); font: 700 12px/1 var(--font-geist-mono), monospace; letter-spacing: .06em; }
+.pr-move-step h3 { margin: 18px 0 6px; font-size: 21px; font-weight: 650; line-height: 1.15; letter-spacing: -.015em; }
+.pr-move-step p { margin: 0; color: var(--graphite); font-size: 15.5px; line-height: 1.5; }
+.pr-move-watch { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 40px; margin-top: clamp(32px, 4vw, 48px); padding: 22px 26px; border-left: 4px solid var(--signal); background: var(--bone); }
+.pr-move-watch h3 { margin: 0; font: 400 12px/1.6 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--olive); }
+.pr-move-watch ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pr-move-watch li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.5; }
+.pr-move-watch li::before { content: "×"; position: absolute; left: 0; top: -1px; color: var(--ink); font-weight: 700; font-size: 18px; }
+
+/* ---------- Weekly plan ---------- */
+.pr-week { background: var(--white); color: var(--ink); }
+.pr-week-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: 16px 56px; margin-bottom: 28px; }
+.pr-week-head h2 { margin: 0; }
+.pr-week-intro { margin: 0; color: var(--graphite); font-size: 17px; line-height: 1.55; }
+.pr-week-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: var(--bone); }
+.pr-week-tab { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; color: var(--ink); background: transparent; font-size: 14px; font-weight: 650; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.pr-week-tab:hover { background: var(--stone); }
+.pr-week-tab[aria-selected="true"] { color: var(--signal); background: var(--ink); }
+.pr-week-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pr-week-summary { margin: 22px 0 18px; font-size: 17px; font-weight: 600; }
+.pr-week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pr-week-day { display: flex; flex-direction: column; min-width: 0; min-height: 210px; padding: 16px 14px 18px; border: 1px solid var(--line); border-top: 6px solid var(--kind, var(--stone)); border-radius: 6px; background: var(--white); }
+.pr-week-day[data-kind="class"] { --kind: var(--signal); background: var(--ink); color: var(--white); border-color: var(--ink); border-top-color: var(--signal); }
+.pr-week-day[data-kind="strength"] { --kind: var(--olive); }
+.pr-week-day[data-kind="cardio"] { --kind: var(--graphite); }
+.pr-week-day[data-kind="mobility"] { --kind: #8d9478; }
+.pr-week-day[data-kind="recovery"] { --kind: #6f8fa3; }
+.pr-week-day[data-kind="rest"] { --kind: var(--stone); background: var(--bone); }
+.pr-week-dayname { margin: 0 0 14px; font: 700 13px/1 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+.pr-week-kind { margin: 0 0 6px; color: var(--olive); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.pr-week-day[data-kind="class"] .pr-week-kind { color: var(--signal); }
+.pr-week-day h3 { margin: 0 0 8px; font-size: 17px; font-weight: 650; line-height: 1.2; letter-spacing: -.01em; }
+.pr-week-detail { margin: 0; color: var(--graphite); font-size: 14px; line-height: 1.45; }
+.pr-week-day[data-kind="class"] .pr-week-detail { color: rgba(255, 255, 255, .8); }
+.pr-week-note { max-width: 78ch; margin: 22px 0 0; color: var(--graphite); font-size: 14px; line-height: 1.55; }
+
+@media (max-width: 1100px) {
+  .pr-move-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-week-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pr-move-head, .pr-week-head { grid-template-columns: minmax(0, 1fr); }
+  .pr-move-watch { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .pr-move-steps { gap: 24px 12px; }
+  .pr-move-step h3 { margin-top: 12px; font-size: 18px; }
+  .pr-move-step p { font-size: 14.5px; }
+  .pr-move-num { top: 8px; left: 8px; min-width: 30px; height: 30px; font-size: 11px; }
+  .pr-week-tabs { display: flex; border-radius: 12px; }
+  .pr-week-tab { flex: 1 1 auto; padding: 0 12px; }
+  /* Phones: one row per day, the day name on the left. */
+  .pr-week-days { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pr-week-day { display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-areas: "day kind" "day title" "day detail"; min-height: 0; padding: 14px 14px 14px 12px; border-top-width: 1px; border-left: 6px solid var(--kind, var(--stone)); column-gap: 10px; }
+  .pr-week-day[data-kind="class"] { border-left-color: var(--signal); }
+  .pr-week-dayname { grid-area: day; margin: 2px 0 0; }
+  .pr-week-kind { grid-area: kind; }
+  .pr-week-day h3 { grid-area: title; margin-bottom: 4px; }
+  .pr-week-detail { grid-area: detail; }
+}
+
+/* ---------- At a glance (ClassFactsBand.tsx): light band that separates the two dark sections ---------- */
+.pr-facts { position: relative; background: var(--bone); color: var(--ink); }
+.pr-facts-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
+.pr-facts-copy h2 { margin: 0 0 28px; }
+.pr-facts-list { display: grid; margin: 0; border-top: 2px solid var(--ink); }
+.pr-facts-list > div { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pr-facts-list dt { color: var(--olive); font: 400 12px/1.6 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+.pr-facts-list dd { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.pr-facts-zone { position: relative; display: block; overflow: hidden; border-radius: 8px; color: var(--white); background: var(--ink); text-decoration: none; }
+.pr-facts-zone-image { position: relative; display: block; aspect-ratio: 16 / 10; }
+.pr-facts-zone-image img { filter: var(--img-grade); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.pr-facts-zone:hover .pr-facts-zone-image img { transform: scale(1.03); }
+.pr-facts-zone-copy { display: grid; gap: 6px; padding: 18px 20px 20px; }
+.pr-facts-zone-label { color: var(--signal); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+.pr-facts-zone-copy strong { font-size: 22px; font-weight: 650; letter-spacing: -.015em; }
+.pr-facts-zone-link { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pr-facts-zone:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 900px) {
+  .pr-facts-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .pr-facts-list > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pr-facts-list dd { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-facts-zone-image img { transition: none; }
+  .pr-facts-zone:hover .pr-facts-zone-image img { transform: none; }
+}

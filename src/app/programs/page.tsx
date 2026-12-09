@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { OverviewTemplate } from "@/components/nav/PageTemplates";
 import ClassesEditorialHero from "@/components/programs/ClassesEditorialHero";
-import StationGuide from "@/components/programs/StationGuide";
 import ScheduleExplore from "@/components/schedule/ScheduleExplore";
 import CtaBand from "@/components/sections/CtaBand";
 import { TileSection } from "@/components/sections/InfoSections";
@@ -23,7 +22,7 @@ const START_HERE = ["foundations", "crossfit-group", "open-gym"];
 const PATH_STEPS = [
   { title: "Foundations", body: "Proposed: 4 sessions of 45 minutes for up to 8 people. Learn the movements, the stations and how to scale.", href: "/classes#start-here", link: "About Foundations" },
   { title: "Coached group class", body: "CrossFit-style, 60 minutes, up to 16 people. Every session is scaled to your level.", href: "/schedule/timetable", link: "See the proposed times" },
-  { title: "HYROX-style station classes", body: "Two race stations plus running in each class, up to 12 people, 45–60 minutes.", href: "/classes#station-guide", link: "The eight stations" },
+  { title: "HYROX-style station classes", body: "Two race stations plus running in each class, up to 12 people, 45–60 minutes.", href: "/classes#workout-types", link: "The eight stations" },
   { title: "Race prep", body: "The Saturday HYROX-style simulation for up to 20, then the monthly time trial and the proposed Opening Race on 27 March 2027.", href: "/schedule/events", link: "See the events" },
 ];
 
@@ -62,7 +61,6 @@ export default async function ProgramsPage() {
       <div id="workout-types">
         <ScheduleExplore eyebrow={t("Classes")} title={group.title} intro={group.description} items={stations} />
       </div>
-      <StationGuide stations={stationTypes} />
     </OverviewTemplate>
   );
 }

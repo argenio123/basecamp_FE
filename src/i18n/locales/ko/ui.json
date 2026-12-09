@@ -886,5 +886,10 @@
  "Room {n} of {count}": "{count}개 중 {n}번째 공간",
  "Rooms in {zone}": "{zone}의 공간",
  "Second floor": "2층",
- "View all {count} rooms": "{count}개 공간 모두 보기"
+ "View all {count} rooms": "{count}개 공간 모두 보기",
+ "Log in to see the weekly training plan.": "주간 트레이닝 플랜을 보려면 로그인하세요.",
+ "A sample week for every station class, at three levels, is shown to members: creating an account is free.": "모든 스테이션 클래스의 세 가지 레벨별 예시 주간은 회원에게 표시됩니다. 계정 만들기는 무료입니다.",
+ "A sample week for this class at Starter, Regular and Race prep level.": "입문, 레귤러, 레이스 준비 레벨별 이 클래스의 예시 주간.",
+ "Which days to train, rest and recover around the class.": "클래스 전후로 언제 훈련하고, 쉬고, 회복할지.",
+ "The strength, cardio and mobility work that supports this station.": "이 스테이션을 뒷받침하는 근력, 유산소, 모빌리티 운동."
 }

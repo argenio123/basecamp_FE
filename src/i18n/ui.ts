@@ -330,6 +330,8 @@ const en = {
     timetableBody: "The weekly timetable is shown to members: creating an account is free.",
     eventsTitle: "Log in to see competitions and events.",
     eventsBody: "Race and event details are shown to members: creating an account is free.",
+    planTitle: "Log in to see the weekly training plan.",
+    planBody: "A sample week for every station class, at three levels, is shown to members: creating an account is free.",
     inline: "Prices are shown to members.",
     login: "Log in",
     signup: "Create a free account",
@@ -337,6 +339,7 @@ const en = {
     benefitsPrices: ["Every price: class packs, passes, yoga, recovery and camps.", "The price per day for your length of stay.", "Camp packages side by side, with what each includes."],
     benefitsTimetable: ["Every class in the week, with its time, level and places.", "What is on now and next, and every session four weeks ahead.", "Filters by class type to plan your week."],
     benefitsEvents: ["Dates, start times and entry for every race and event.", "The format, level and places of each race.", "Sign up for a race in a minute."],
+    benefitsPlan: ["A sample week for this class at Starter, Regular and Race prep level.", "Which days to train, rest and recover around the class.", "The strength, cardio and mobility work that supports this station."],
     benefitsCommon: ["Your bookings, payments and activity in one account.", "Free to create, and your language and settings are kept."],
   },
   footer: {
@@ -730,6 +733,8 @@ const fil: UiDict = {
     timetableBody: "Para sa members ang lingguhang timetable: libre ang paggawa ng account.",
     eventsTitle: "Mag-log in para makita ang mga kompetisyon at event.",
     eventsBody: "Para sa members ang detalye ng mga race at event: libre ang paggawa ng account.",
+    planTitle: "Mag-log in para makita ang lingguhang training plan.",
+    planBody: "Para sa members ang halimbawang linggo ng bawat station class, sa tatlong level: libre ang paggawa ng account.",
     inline: "Para sa members ang mga presyo.",
     login: "Mag-log in",
     signup: "Gumawa ng libreng account",
@@ -737,6 +742,7 @@ const fil: UiDict = {
     benefitsPrices: ["Lahat ng presyo: class packs, passes, yoga, recovery at camps.", "Ang presyo kada araw para sa haba ng stay mo.", "Magkakatabing camp packages, kasama ang laman ng bawat isa."],
     benefitsTimetable: ["Lahat ng klase sa linggo, kasama ang oras, level at bakanteng puwesto.", "Ano ang nagaganap ngayon at susunod, at bawat session hanggang apat na linggo.", "Filter ayon sa uri ng klase para maplano ang linggo mo."],
     benefitsEvents: ["Petsa, oras ng simula at bayad sa entry ng bawat race at event.", "Ang format, level at puwesto ng bawat race.", "Mag-sign up sa race sa loob ng isang minuto."],
+    benefitsPlan: ["Halimbawang linggo para sa klaseng ito sa Starter, Regular at Race prep na level.", "Kung aling araw mag-train, magpahinga at mag-recover sa paligid ng klase.", "Ang strength, cardio at mobility na sumusuporta sa station na ito."],
     benefitsCommon: ["Ang bookings, bayad at activity mo sa iisang account.", "Libreng gawin, at nakatabi ang wika at settings mo."],
   },
   footer: {

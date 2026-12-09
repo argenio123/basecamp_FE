@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLocale, useUi } from "@/i18n/client";
 import { localizedHref } from "@/i18n/paths";
 
-export type MembersOnlyKind = "prices" | "timetable" | "events";
+export type MembersOnlyKind = "prices" | "timetable" | "events" | "plan";
 
 /**
  * What a logged-out visitor sees in place of members-only content (MembersOnly.tsx), owner, 9 Dec 2026: one ink panel
@@ -28,9 +28,9 @@ export default function MembersOnlyPanel({ kind, compact = false }: { kind: Memb
       </p>
     );
   }
-  const title = { prices: ui.pricesTitle, timetable: ui.timetableTitle, events: ui.eventsTitle }[kind];
-  const body = { prices: ui.pricesBody, timetable: ui.timetableBody, events: ui.eventsBody }[kind];
-  const benefits = [...{ prices: ui.benefitsPrices, timetable: ui.benefitsTimetable, events: ui.benefitsEvents }[kind], ...ui.benefitsCommon];
+  const title = { prices: ui.pricesTitle, timetable: ui.timetableTitle, events: ui.eventsTitle, plan: ui.planTitle }[kind];
+  const body = { prices: ui.pricesBody, timetable: ui.timetableBody, events: ui.eventsBody, plan: ui.planBody }[kind];
+  const benefits = [...{ prices: ui.benefitsPrices, timetable: ui.benefitsTimetable, events: ui.benefitsEvents, plan: ui.benefitsPlan }[kind], ...ui.benefitsCommon];
   return (
     <section className="section mo-section" aria-labelledby={`mo-${kind}-title`}>
       <div className="shell">
