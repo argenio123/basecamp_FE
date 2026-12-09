@@ -64,7 +64,7 @@ export default function GuidesPage() {
         </div>
       </section>
       <ChecklistSection id="how-to-use" {...guide.approach} />
-      <RowsSection id="independence" pendingLabel="" {...guide.independence} />
+      <RowsSection id="independence" layout="split" pendingLabel="" {...guide.independence} />
     </DetailTemplate>
   );
 }

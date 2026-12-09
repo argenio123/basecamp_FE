@@ -41,7 +41,7 @@ export default async function GettingHerePage() {
       related={["/visit/camps", "/visit/first-visit"]}
       cta={<CtaBand eyebrow={VISIT_CTA.eyebrow} />}
     >
-      <TileSection id="airports" eyebrow={GETTING_HERE_AIRPORTS.eyebrow} title={GETTING_HERE_AIRPORTS.title} intro={GETTING_HERE_AIRPORTS.intro}
+      <TileSection id="airports" layout="list" eyebrow={GETTING_HERE_AIRPORTS.eyebrow} title={GETTING_HERE_AIRPORTS.title} intro={GETTING_HERE_AIRPORTS.intro}
         items={GETTING_HERE_AIRPORTS.items.map((a) => ({ title: a.title, body: a.body, points: [`${GETTING_HERE_AIRPORTS.driveLabel}: ${a.drive}`, `${GETTING_HERE_AIRPORTS.flightsLabel}: ${a.flights}`] }))} />
 
       <RowsSection id="transfers" eyebrow={GETTING_HERE_TRANSFERS.eyebrow} title={GETTING_HERE_TRANSFERS.title} intro={GETTING_HERE_TRANSFERS.intro}

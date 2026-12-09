@@ -86,7 +86,7 @@ export const TRAINING = {
       body: "Train speed, carries and conditioning at full scale in the CamSur environment.",
       availability: "at-launch",
       details: { audience: "Endurance athletes, teams, and large groups", access: "Eligible membership, pass, or camp", booking: "Classes and group blocks require booking", programs: ["Endurance", "Functional Training"], technical: "673 m² for sprint work, sled pushes, carries and large-group programming." },
-      image: "/images/programs/program-endurance.webp",
+      image: "/images/programs/generated/endurance.webp",
       imageAlt: "Outdoor conditioning session under tropical skies",
     },
   ] satisfies FacilityZone[],

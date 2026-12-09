@@ -45,7 +45,7 @@ export default async function PoliciesPage() {
         ...validity.map((i) => ({ label: i.name, value: i.validity })),
       ]} />
 
-      <RowsSection id="to-confirm" eyebrow={t("Proposed terms, pending legal review")} title={t("The membership terms we propose.")} intro={<>{t("Drafted for the owner's sign-off and a lawyer's review. The final terms are published here and in the")} <Link href="/terms" className="fq-inline">{t("terms of use")}</Link>.</>} pendingLabel={t("Proposed")} rows={[
+      <RowsSection id="to-confirm" layout="cards" eyebrow={t("Proposed terms, pending legal review")} title={t("The membership terms we propose.")} intro={<>{t("Drafted for the owner's sign-off and a lawyer's review. The final terms are published here and in the")} <Link href="/terms" className="fq-inline">{t("terms of use")}</Link>.</>} pendingLabel={t("Proposed")} rows={[
         ...PROPOSED_TERMS.map((r) => ({ label: t(r.label), value: t(r.value), pending: true })),
         { label: t("Participation age"), value: `${t(PROPOSED_AGES.training)} ${t(PROPOSED_AGES.recovery)}`, pending: true },
         { label: t("Camps and group bookings"), value: `${tbc}: ${t("cancellation and refund windows for camps and group bookings.")}` },

@@ -13,6 +13,11 @@ const AI_IMAGE_PATTERNS = [
   // No verified photographer or source record accompanies this editorial hero. Treat it as an illustration until
   // the owner supplies provenance, so the same honest label appears in heroes and the mega menu.
   /\/images\/programs\/classes-hero\.(?:jpe?g|png|webp)$/i,
+  // The older white-studio set (9 Dec 2026: replaced on the pages by the house-style generated set, but still in the
+  // admin image picker). No source record, so it is labelled as AI if an editor picks one.
+  /\/images\/programs\/program-[a-z-]+\.(?:jpe?g|png|webp)$/i,
+  /\/images\/hero\//i,
+  /\/images\/destination\/[a-z-]+\.(?:jpe?g|png|webp)$/i,
 ];
 const RENDER_PATTERNS = [
   /\/images\/facilities\//i,

@@ -55,7 +55,7 @@ export default async function CampsPage() {
       <CampCompare id="compare" eyebrow={CAMPS_COMPARE.eyebrow} title={CAMPS_COMPARE.title} intro={CAMPS_COMPARE.intro}
         items={visible} exchangeRate={c.settings.exchangeRate} labels={CAMPS_COMPARE} />
 
-      <RowsSection id="camp-details" eyebrow={t("Dates and places")} title={t("Proposed first camps.")} intro={t("Dates and places are proposed for the owner's sign-off. Camps are enquiry only: no online deposit.")} pendingLabel={t("Proposed")} rows={[
+      <RowsSection id="camp-details" layout="cards" eyebrow={t("Dates and places")} title={t("Proposed first camps.")} intro={t("Dates and places are proposed for the owner's sign-off. Camps are enquiry only: no online deposit.")} pendingLabel={t("Proposed")} rows={[
         { label: t("Weekend camp"), value: t(PROPOSED_CAMPS.weekend), pending: true },
         { label: t("Five-day immersive"), value: t(PROPOSED_CAMPS.immersive), pending: true },
         { label: t("Places per camp"), value: t("{n} athletes per camp.", { n: PROPOSED_CAMPS.places }), pending: true },

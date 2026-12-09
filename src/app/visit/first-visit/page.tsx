@@ -39,9 +39,9 @@ export default async function FirstVisitPage() {
       glance={{ summary: t("Book ahead.\nTell your coach.\nTrain, then recover."), statement: true }}
       cta={<CtaBand eyebrow={t("First visit")} title={t("Ready when you are.")} label={t("Book a session")} href="/schedule/book" />}
     >
-      <TileSection id="steps" eyebrow={t("Five steps")} title={t("How a first visit works.")} intro={t("The plan for opening. The team confirms every booking by email or phone.")} items={steps} />
+      <TileSection id="steps" layout="steps" eyebrow={t("Five steps")} title={t("How a first visit works.")} intro={t("The plan for opening. The team confirms every booking by email or phone.")} items={steps} />
 
-      <ChecklistSection id="bring" eyebrow={t("What to bring")} title={t("Pack light.")} items={[
+      <ChecklistSection id="bring" layout="panel" eyebrow={t("What to bring")} title={t("Pack light.")} items={[
         t("Training shoes and clothes you can move in"),
         t("A water bottle"),
         t("A towel"),

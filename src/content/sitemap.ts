@@ -66,7 +66,7 @@ export const HOME_PAGE: SitePage = {
   href: "/",
   label: "Home",
   summary: "Southeast Asia's Performance Playground in Camarines Sur.",
-  image: "/images/hero/hero-training.webp",
+  image: "/images/programs/generated/functional-training.webp",
   imageAlt: "Athlete training at BaseCamp CamSur",
   adminTab: "home",
 };
@@ -89,7 +89,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
     overview: page({
       href: "/classes", label: "Classes", tabLabel: "Overview",
       summary: "Planned classes for strength, fitness and endurance; final formats, coaches and times are TBC.",
-      image: "/images/programs/program-functional.webp", imageAlt: "Athlete training inside a modern functional fitness space", adminTab: "programmes",
+      image: "/images/programs/generated/functional-training.webp", imageAlt: "Athlete training inside a modern functional fitness space", adminTab: "programmes",
     }),
     // Class sub-pages are the station classes (/classes/styles/*); Coaching, Corporate and the programme detail pages were removed.
     pages: [],

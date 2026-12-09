@@ -73,7 +73,7 @@ h2 { font-size: clamp(46px, 6.4vw, 94px); line-height: .9; letter-spacing: -.07e
 .nv-cards, .pr-grid, .sd-grid, .ab-build-grid { gap: clamp(18px, 2vw, 30px); }
 .nv-card, .nv-related-card, .nv-prevnext-link { overflow: hidden; border: 0; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--line); }
 .nv-card-image img, .pr-card-media img, .ab-build-media img { transition: transform .7s var(--ease-studio), filter .5s ease; }
-.nv-card:hover .nv-card-image img, .pr-card:hover .pr-card-media img, .ab-build-card:hover .ab-build-media img { filter: saturate(1.06); transform: scale(1.045); }
+.nv-card:hover .nv-card-image img, .pr-card:hover .pr-card-media img, .ab-build-card:hover .ab-build-media img { filter: var(--img-grade-hover); transform: scale(1.045); }
 .nv-card-body { padding: 30px; }
 .nv-card-title { font-size: clamp(24px, 2.2vw, 34px); }
 .nv-card-more { color: var(--olive); }

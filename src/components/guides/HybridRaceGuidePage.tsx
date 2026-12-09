@@ -31,8 +31,8 @@ export default function HybridRaceGuidePage({ slug }: { slug: HybridRaceGuideSlu
       <RowsSection id="before-you-book" pendingLabel="" {...guide.notice} />
       <TileSection id="priorities" {...guide.priorities} />
       <ChecklistSection id="race-week" {...guide.checklist} />
-      <RowsSection id="official-check" pendingLabel="" {...guide.verify} />
-      <ChecklistSection id="training" {...guide.training} />
+      <RowsSection id="official-check" layout="split" pendingLabel="" {...guide.verify} />
+      <ChecklistSection id="training" layout="panel" {...guide.training} />
     </DetailTemplate>
   );
 }

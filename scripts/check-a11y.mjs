@@ -53,12 +53,26 @@ const checkOverlayHeader = (document, url) => {
   if (!first || !DARK_OPENERS.some((c) => first.classList.contains(c))) headerFailures.push(`${url}: opens with <${first?.tagName.toLowerCase() ?? "nothing"} class="${first?.className ?? ""}">`);
 };
 
+// Layout variety (9 Dec 2026): two information sections in a row must not use the same layout (InfoSections.tsx
+// data-layout), so a page never reads as the same pattern stacked twice.
+const repeatFailures = [];
+const checkLayoutRepeats = (document, url) => {
+  const sections = [...document.querySelectorAll("#main-content section[data-layout]")];
+  sections.forEach((s, i) => {
+    const next = s.nextElementSibling;
+    if (i < sections.length - 1 && next === sections[i + 1] && s.dataset.layout === next.dataset.layout) {
+      repeatFailures.push(`${url}: #${s.id} and #${next.id} both use "${s.dataset.layout}"`);
+    }
+  });
+};
+
 const quiet = new VirtualConsole();
 const byRule = new Map();
 const all = [];
 for (const { file, url } of pages) {
   const dom = new JSDOM(readFileSync(file, "utf8"), { url: `http://localhost${url}`, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet });
   checkOverlayHeader(dom.window.document, url);
+  checkLayoutRepeats(dom.window.document, url);
   dom.window.eval(AXE);
   const result = await dom.window.axe.run(dom.window.document, {
     runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] },
@@ -87,5 +101,9 @@ if (headerFailures.length) {
   console.log(`- see-through header over a light opening section on ${headerFailures.length} page(s) (add a dark background, then list its class in DARK_OPENERS):`);
   for (const f of headerFailures.slice(0, 10)) console.log(`    ${f}`);
 }
+if (repeatFailures.length) {
+  console.log(`- the same section layout twice in a row on ${repeatFailures.length} place(s) (give one of them another layout):`);
+  for (const f of repeatFailures.slice(0, 10)) console.log(`    ${f}`);
+}
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(all, null, 1));
-process.exit(rules.length || headerFailures.length ? 1 : 0);
+process.exit(rules.length || headerFailures.length || repeatFailures.length ? 1 : 0);

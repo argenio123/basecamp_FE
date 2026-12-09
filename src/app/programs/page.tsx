@@ -58,7 +58,7 @@ export default async function ProgramsPage() {
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[c.settings.launchPhase].ctaLabel} className="pr-cta-expanded" />}
     >
       {start.length > 0 && <TileSection id="start-here" eyebrow={t("Start here")} title={t("New to this? Start with Foundations.")} intro={t("Three ways in: a beginner on-ramp, coached group sessions and open gym. Times are proposed on the timetable; coaches TBA.")} items={start} />}
-      <TileSection id="your-path" eyebrow={t("Your path")} title={t("From first session to race day.")} intro={t("Four steps, each with a proposed weekly time on the timetable. Move up when your coach says you are ready.")} items={PATH_STEPS.map((s, i) => ({ title: t(s.title), tag: t("Step {n}", { n: i + 1 }), body: t(s.body), href: localHref(s.href), link: t(s.link) }))} />
+      <TileSection id="your-path" layout="steps" eyebrow={t("Your path")} title={t("From first session to race day.")} intro={t("Four steps, each with a proposed weekly time on the timetable. Move up when your coach says you are ready.")} items={PATH_STEPS.map((s, i) => ({ title: t(s.title), tag: t("Step {n}", { n: i + 1 }), body: t(s.body), href: localHref(s.href), link: t(s.link) }))} />
       <div id="workout-types">
         <ScheduleExplore eyebrow={t("Classes")} title={group.title} intro={group.description} items={stations} />
       </div>

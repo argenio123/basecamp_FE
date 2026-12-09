@@ -50,7 +50,7 @@ export default async function GroupsPage() {
         <p className="ib-actions"><Link className="sd-ev-go sd-ev-go-fill" href={localHref(REQUEST)}>{t("Send a group request")}</Link></p>
       </ChecklistSection>
 
-      <RowsSection id="terms" eyebrow={t("Prices and terms")} title={t("What is set so far.")} pendingLabel={tbc} rows={[
+      <RowsSection id="terms" layout="split" eyebrow={t("Prices and terms")} title={t("What is set so far.")} pendingLabel={tbc} rows={[
         { label: t("Group rates"), value: t("Quoted on request for each group.") },
         { label: t("Rooms and transfers"), value: t("Which stays and transfers can be arranged with a group booking."), pending: true },
         { label: t("Group size"), value: t("The smallest and largest group per session."), pending: true },

@@ -53,6 +53,7 @@ export default async function FacilitiesRecoveryPage() {
       </aside>
 
       <RowsSection
+        layout="split"
         id="access-pricing"
         eyebrow={t("Access & pricing")}
         title={t("Use recovery your way.")}
@@ -81,7 +82,7 @@ export default async function FacilitiesRecoveryPage() {
       {/* Starter contrast circuit (benchmark report): general guidance with typical industry temperature ranges, not
           BaseCamp equipment settings. Those stay "to be confirmed" below, and staff confirm them on the day. */}
       <TileSection id="contrast-circuit" eyebrow={CONTRAST_CIRCUIT.eyebrow} title={CONTRAST_CIRCUIT.title} intro={CONTRAST_CIRCUIT.intro} items={CONTRAST_CIRCUIT.steps} />
-      <RowsSection id="recovery-rules" eyebrow={t("Recovery rules")} title={t("BaseCamp's proposed settings.")} intro={t("Proposed for the owner's sign-off. Staff confirm the settings on the day.")} pendingLabel={t("Proposed")} rows={[
+      <RowsSection id="recovery-rules" layout="cards" eyebrow={t("Recovery rules")} title={t("BaseCamp's proposed settings.")} intro={t("Proposed for the owner's sign-off. Staff confirm the settings on the day.")} pendingLabel={t("Proposed")} rows={[
         { label: t("Minimum age"), value: t(PROPOSED_AGES.recovery), pending: true },
         { label: t("Recovery hours"), value: t(PROPOSED_ACCESS_HOURS.recovery), pending: true },
         ...PROPOSED_RECOVERY.map((r) => ({ label: t(r.label), value: t(r.value), pending: true })),

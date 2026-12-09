@@ -28,6 +28,11 @@
   --signal: #c6f432;
   --white: #ffffff;
   --line: rgba(21, 23, 19, .16);
+  /* One colour grade for every picture on the site (9 Dec 2026), so AI images, renders and photos read as one set:
+     resting, hover, and dimmed behind text. Components add only brightness or blur on top. */
+  --img-grade: saturate(.86) contrast(1.04);
+  --img-grade-hover: saturate(.96) contrast(1.05);
+  --img-grade-dim: saturate(.86) contrast(1.04) brightness(.6);
   --header-height: 106px;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
 }
@@ -40,6 +45,8 @@ body { display: flex; min-height: 100vh; min-height: 100dvh; margin: 0; overflow
 .skip-link { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 12px 16px; color: var(--white); background: var(--ink); font-size: 13px; font-weight: 700; transform: translateY(calc(-100% - 24px)); transition: transform .2s ease; }
 .skip-link:focus { outline: 2px solid var(--white); outline-offset: 2px; transform: translateY(0); }
 #main-content:focus { outline: none; }
+/* The house grade on every cover picture and hero video; zero specificity, so a component's own (tokenised) filter wins. */
+:where(img.cover-image, video.page-hero-video) { filter: var(--img-grade); }
 /* Keyboard focus ring for anything without its own focus style (4 Dec 2026): drawn in the text colour, so it shows on
    light and dark sections alike. :where() keeps it at zero specificity, so a component's own focus style still wins. */
 :where(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -256,7 +263,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 .destination-pillar { position: relative; isolation: isolate; container-type: inline-size; width: 100%; min-height: 460px; aspect-ratio: .82; overflow: hidden; padding: 0; border: 0; border-radius: 28px; color: white; background: var(--stone); box-shadow: 0 18px 44px rgba(21, 23, 19, .1); cursor: pointer; text-align: left; }
 .destination-pillar::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(21, 23, 19, .08) 30%, rgba(21, 23, 19, .85) 100%); transition: background .65s cubic-bezier(.22, 1, .36, 1); }
 .destination-pillar-media { position: absolute; z-index: 0; inset: 0; display: block; background: var(--stone); }
-.destination-pillar-image { object-fit: cover; filter: saturate(.9) contrast(1.03); transform: scale(1.01); transition: filter .65s cubic-bezier(.22, 1, .36, 1), opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1); }
+.destination-pillar-image { object-fit: cover; filter: var(--img-grade); transform: scale(1.01); transition: filter .65s cubic-bezier(.22, 1, .36, 1), opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1); }
 .destination-pillar-image--thrive { transform-origin: right center; }
 .destination-pillar-content { position: absolute; z-index: 2; inset: 0; padding: clamp(30px, 3vw, 44px); }
 .destination-pillar-copy { position: absolute; top: 54%; right: clamp(24px, 5cqi, 42px); left: clamp(24px, 5cqi, 42px); max-width: 31ch; margin-inline: auto; color: rgba(255,255,255,.94); font-size: clamp(16px, 1.35vw, 20px); font-weight: 560; line-height: 1.52; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity .38s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
@@ -264,7 +271,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 .destination-pillar:nth-child(1) .destination-pillar-title,
 .destination-pillar:nth-child(3) .destination-pillar-title { font-size: clamp(42px, 14.2cqi, 108px); }
 .destination-pillar:hover::after, .destination-pillar:focus::after { background: rgba(21, 23, 19, .9); }
-.destination-pillar:hover .destination-pillar-image, .destination-pillar:focus .destination-pillar-image { filter: saturate(.72) brightness(.62) blur(3px); opacity: .9; transform: scale(1.07); }
+.destination-pillar:hover .destination-pillar-image, .destination-pillar:focus .destination-pillar-image { filter: var(--img-grade-dim) blur(3px); opacity: .9; transform: scale(1.07); }
 .destination-pillar:hover .destination-pillar-copy, .destination-pillar:focus .destination-pillar-copy { opacity: 1; transform: translateY(0); transition-delay: .14s; }
 .destination-pillar:hover .destination-pillar-title, .destination-pillar:focus .destination-pillar-title { bottom: 58%; opacity: 1; transform: translateY(50%); }
 .destination-pillar:focus-visible { outline: 3px solid var(--olive-dark); outline-offset: 4px; }
@@ -287,9 +294,9 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 .program-coverflow-card[data-offset="2"] { z-index: 3; opacity: 0; pointer-events: none; transform: translate3d(calc(-50% + min(78vw, 1080px) + var(--drag-offset)), 54px, -280px) rotateY(-16deg) scale(.76); filter: saturate(.55) brightness(.52); }
 .program-coverflow-card:focus-visible { outline: 3px solid white; outline-offset: -8px; }
 .program-coverflow-media { position: absolute; z-index: 0; inset: 0; display: block; }
-.program-coverflow-image { object-fit: cover; object-position: center; filter: saturate(.82) brightness(.82); transform: scale(1.01); transition: filter .65s cubic-bezier(.22, 1, .36, 1), transform .75s cubic-bezier(.22, 1, .36, 1); }
+.program-coverflow-image { object-fit: cover; object-position: center; filter: var(--img-grade) brightness(.82); transform: scale(1.01); transition: filter .65s cubic-bezier(.22, 1, .36, 1), transform .75s cubic-bezier(.22, 1, .36, 1); }
 .program-coverflow-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,23,19,.08) 18%, rgba(21,23,19,.28) 52%, rgba(21,23,19,.94) 100%); }
-.program-coverflow-card.is-description-visible .program-coverflow-image { filter: saturate(.7) brightness(.58) blur(2px); transform: scale(1.06); }
+.program-coverflow-card.is-description-visible .program-coverflow-image { filter: var(--img-grade-dim) blur(2px); transform: scale(1.06); }
 .program-coverflow-copy { position: absolute; z-index: 2; right: clamp(28px, 5vw, 72px); bottom: clamp(30px, 5vw, 66px); left: clamp(28px, 5vw, 72px); display: grid; justify-items: start; text-align: left; transition: opacity .3s ease; }
 .program-coverflow-card[data-offset="-2"] .program-coverflow-copy, .program-coverflow-card[data-offset="2"] .program-coverflow-copy { opacity: 0; }
 .program-coverflow-kicker { display: none; }
@@ -1084,7 +1091,7 @@ html:is([data-device="mobile"], [data-device="tablet"]) .destination-pillar:nth-
 html:is([data-device="mobile"], [data-device="tablet"]) .destination-pillar:nth-child(2) .destination-pillar-title {
   font-size: clamp(34px, 10.5cqi, 64px);
 }
-html:is([data-device="mobile"], [data-device="tablet"]) .destination-pillar:hover .destination-pillar-image { filter: saturate(.9) contrast(1.03); opacity: 1; transform: scale(1.01); }
+html:is([data-device="mobile"], [data-device="tablet"]) .destination-pillar:hover .destination-pillar-image { filter: var(--img-grade); opacity: 1; transform: scale(1.01); }
 html:is([data-device="mobile"], [data-device="tablet"]) .destination-pillar:active { transform: scale(.985); }
 
 @media (prefers-reduced-motion: reduce) {

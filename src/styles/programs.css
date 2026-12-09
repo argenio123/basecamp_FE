@@ -53,8 +53,8 @@
 .pr-program-media { position: relative; min-height: clamp(300px, 33vw, 470px); overflow: hidden; background: var(--stone); }
 .pr-program-card:last-child:nth-child(odd) .pr-program-media { min-height: 440px; }
 .pr-program-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,23,19,.04), rgba(21,23,19,.5)); }
-.pr-program-media img { filter: saturate(.84) contrast(1.02); transform: scale(1.01); transition: filter .28s ease, transform .32s cubic-bezier(.22, 1, .36, 1); }
-.pr-program-card:hover .pr-program-media img { filter: saturate(1) contrast(1.04); transform: scale(1.045); }
+.pr-program-media img { filter: var(--img-grade); transform: scale(1.01); transition: filter .28s ease, transform .32s cubic-bezier(.22, 1, .36, 1); }
+.pr-program-card:hover .pr-program-media img { filter: var(--img-grade-hover); transform: scale(1.045); }
 .pr-program-media:focus-visible { outline: 3px solid var(--signal); outline-offset: -6px; }
 .pr-program-body { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(24px, 3vw, 38px); }
 .pr-program-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
@@ -467,7 +467,7 @@
 .pr-editorial-media { position: absolute; inset: 0; }
 .pr-editorial-media.is-flipped { transform: scaleX(-1); }
 .pr-editorial-image, .pr-editorial-shade { position: absolute; inset: 0; }
-.pr-editorial-image { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(1.08); transform: scale(1.025); animation: pr-hero-image .8s cubic-bezier(.22, 1, .36, 1) both; }
+.pr-editorial-image { width: 100%; height: 100%; object-fit: cover; filter: var(--img-grade); transform: scale(1.025); animation: pr-hero-image .8s cubic-bezier(.22, 1, .36, 1) both; }
 .pr-editorial-shade { z-index: 1; background: linear-gradient(90deg, rgba(10,12,9,.88) 0%, rgba(10,12,9,.5) 55%, rgba(10,12,9,.25) 100%), linear-gradient(0deg, rgba(10,12,9,.76), transparent 58%); }
 .pr-editorial-inner { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: end; width: 100%; padding-top: clamp(170px, 22vh, 260px); padding-bottom: clamp(46px, 7vw, 90px); }
 .pr-editorial-kicker { display: flex; align-items: center; gap: 18px; margin-bottom: clamp(28px, 5vh, 54px); font: 11px var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
@@ -484,9 +484,9 @@
 .pr-editorial-foot > div { display: grid; justify-items: end; }
 .pr-editorial-foot strong { color: var(--signal); font: 700 clamp(38px, 5vw, 72px)/.8 var(--font-geist-mono), monospace; letter-spacing: -.08em; }
 .pr-editorial-foot span { margin-top: 10px; color: rgba(255,255,255,.62); font: 9px var(--font-geist-mono), monospace; letter-spacing: .13em; text-transform: uppercase; }
-.pr-editorial-hero-industrial .pr-editorial-image { filter: saturate(.45) contrast(1.18); }
-.pr-editorial-hero-documentary .pr-editorial-image { filter: sepia(.12) saturate(.72) contrast(1.03); }
-.pr-editorial-hero-restore .pr-editorial-image { filter: saturate(.58) contrast(.96); animation-duration: 1.45s; }
+.pr-editorial-hero-industrial .pr-editorial-image { filter: var(--img-grade); }
+.pr-editorial-hero-documentary .pr-editorial-image { filter: var(--img-grade); }
+.pr-editorial-hero-restore .pr-editorial-image { filter: var(--img-grade); animation-duration: 1.45s; }
 @keyframes pr-hero-image { from { opacity: .25; transform: scale(1.09); } to { opacity: 1; transform: scale(1.025); } }
 /* Full-image hero (Classes): the section takes the photo's 1920×1072 proportions, so nothing is cropped and the
    entrance zoom settles at 100%. Phones keep the default tall crop so the title still fits. */
@@ -684,7 +684,7 @@
 /* Darkened photo, heaviest at the bottom where the title sits (as in the reference). */
 .pr-workout-card-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,9,.38) 0%, rgba(10,12,9,.18) 32%, rgba(10,12,9,.5) 62%, rgba(10,12,9,.86) 100%); transition: opacity .4s ease; }
 .pr-workout-card-image img { transition: transform .7s cubic-bezier(.22, 1, .36, 1), filter .3s ease; }
-.pr-workout-card-grid a:hover img, .pr-workout-card-grid a:focus-visible img { filter: saturate(1.1); transform: scale(1.06); }
+.pr-workout-card-grid a:hover img, .pr-workout-card-grid a:focus-visible img { filter: var(--img-grade-hover); transform: scale(1.06); }
 
 
 /* Bottom: focus label + oversized lime title (Poppins 800, as the classes hero). */

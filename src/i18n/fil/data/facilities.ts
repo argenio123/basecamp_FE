@@ -80,7 +80,7 @@ export const TRAINING: Localized<typeof EN.TRAINING> = {
       body: "I-train ang bilis, carries at conditioning nang buong laki sa kapaligiran ng CamSur.",
       availability: "at-launch",
       details: { audience: "Mga endurance athlete, team, at malalaking grupo", access: "Kwalipikadong membership, pass, o camp", booking: "Kailangang mag-book para sa class at group blocks", programs: ["Endurance", "Functional Training"], technical: "673 m² para sa sprint work, sled push, carries at large-group programming." },
-      image: "/images/programs/program-endurance.webp",
+      image: "/images/programs/generated/endurance.webp",
       imageAlt: "Outdoor conditioning session sa ilalim ng tropikal na langit",
     },
   ] satisfies FacilityZone[],
