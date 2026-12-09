@@ -16,7 +16,6 @@ import { PROPOSED_CAMPS } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
 import MembersOnly from "@/components/members/MembersOnly";
-import { Stats } from "@/components/sections/Layouts";
 
 // Metadata from the static visit copy in the page's language (getData; /fil/visit/camps reuses this page, src/i18n/README.md).
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // ranges and provisional inclusions), the same packages side by side, what is still to be confirmed
 // (dates, spots, stays and providers), the benefits of camping at BaseCamp and the camp experience.
 export default async function CampsPage() {
-  const { CAMPS, CAMPS_COMPARE, CAMPS_CTA, CAMPS_GLANCE, CAMPS_HERO, CAMPS_WHO, WHY_GLANCE, WHY_STATS, WHY_STATS_INTRO } = getData("visit");
+  const { CAMPS, CAMPS_COMPARE, CAMPS_CTA, CAMPS_GLANCE, CAMPS_HERO, CAMPS_WHO } = getData("visit");
   const c = await getSiteContent();
   const camps = c.pricing.groups.find((g) => g.id === "camps");
   const visible = (camps?.items ?? []).filter((i) => i.visible);
@@ -71,10 +70,6 @@ export default async function CampsPage() {
       {/* Day-by-day plan for each camp (proposed, 4 Dec 2026). */}
       <CampPlans />
       </MembersOnly>
-
-      {/* Why come here (owner, 9 Dec 2026): a light band between the members-only panel and the dark camp benefits, so
-          the two do not run together. The same facts and wording as /visit/why-camsur, in every language. */}
-      <Stats id="why-camsur" look="light" eyebrow={WHY_GLANCE.eyebrow} title={t("Why CamSur.")} intro={WHY_STATS_INTRO} items={WHY_STATS} />
 
       {/* Same layout as "How a session runs" on class pages: sticky photo left, benefits scroll right. */}
       <section className="section pr-dev-steps" id="camps" aria-labelledby="vc-camps-title">
