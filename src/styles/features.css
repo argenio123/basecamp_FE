@@ -2380,7 +2380,8 @@ html main :is(.ib-steps, .ib-list) h3 { margin: 0; color: var(--ink); font: 400 
 
 /* Members-only panel (9 Dec 2026, owner; src/components/members/MembersOnlyPanel.tsx): in place of prices beyond the
    tier cards, the timetable, and competitions and events, for logged-out visitors. One ink panel in two columns: the
-   headline, one line and the two buttons on the left; "Why log in" on the right. Stacks at 900px and below. */
+   headline, one line and the two buttons on the left; "Why log in" on the right, in the same box (no inner card).
+   Stacks at 900px and below. */
 .mo-section { padding-block: clamp(56px, 7vw, 96px); background: var(--paper); }
 .mo-panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4.5vw, 64px); border-radius: 22px; background: var(--ink); color: var(--white); }
 .mo-copy { display: grid; gap: 16px; align-content: start; min-width: 0; }
@@ -2393,12 +2394,12 @@ html main .mo-panel h2 { margin: 0; color: var(--white); font: 400 clamp(36px, 5
 .mo-login:hover, .mo-login:focus-visible { background: var(--white); }
 .mo-signup { border: 1px solid rgba(255,255,255,.62); color: var(--white); }
 .mo-signup:hover, .mo-signup:focus-visible { border-color: var(--signal); color: var(--signal); }
-/* Why log in: a quieter card on the right, with signal ticks. */
-.mo-benefits { min-width: 0; padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-.mo-benefits-title { margin: 0 0 14px; color: rgba(255,255,255,.66); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
-.mo-benefits ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.mo-benefits li { position: relative; padding-left: 30px; color: rgba(255,255,255,.86); font-size: 15px; line-height: 1.5; }
-.mo-benefits li::before { content: ""; position: absolute; left: 0; top: .15em; width: 20px; height: 20px; border-radius: 50%; background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.6' fill='none' stroke='%23151713' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+/* Why log in: part of the same panel (owner, 9 Dec 2026: no box inside the box), set larger, with signal ticks. */
+.mo-benefits { min-width: 0; }
+.mo-benefits-title { margin: 0 0 20px; color: var(--signal); font: 400 clamp(14px, 1.2vw, 16px)/1.3 var(--font-geist-mono), monospace; letter-spacing: .18em; text-transform: uppercase; }
+.mo-benefits ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.mo-benefits li { position: relative; padding-left: 40px; color: var(--white); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.45; }
+.mo-benefits li::before { content: ""; position: absolute; left: 0; top: .1em; width: 26px; height: 26px; border-radius: 50%; background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.6' fill='none' stroke='%23151713' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 26px no-repeat; }
 /* One line, for a single FAQ answer or guide section; takes the colour of the text around it. */
 .mo-inline { margin: 0; color: inherit; font-size: 15px; line-height: 1.55; }
 .mo-inline a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
