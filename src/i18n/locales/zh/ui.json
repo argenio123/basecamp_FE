@@ -873,5 +873,8 @@
  "The format, level and places of each race.": "每场比赛的形式、级别和名额。",
  "Sign up for a race in a minute.": "一分钟报名比赛。",
  "Your bookings, payments and activity in one account.": "你的预约、付款和记录集中在一个账户里。",
- "Free to create, and your language and settings are kept.": "免费创建，并保存你的语言和设置。"
+ "Free to create, and your language and settings are kept.": "免费创建，并保存你的语言和设置。",
+ "Log in first to send a booking request.": "请先登录再发送预约请求。",
+ "Log in first to send your request.": "请先登录再发送你的请求。",
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "预约请求需通过会员账户发送，以便我们在账户中为你确认。创建账户免费，完成后会直接回到此表单。"
 }

@@ -8,7 +8,8 @@ import PrivacyNote from "@/components/ui/PrivacyNote";
 import { BOOKING_ADDONS, BOOKING_SERVICES, PREFERRED_TIMES } from "@/content/constants";
 import type { TimetableSlot, Weekday } from "@/content/types";
 import { SLOT_STATUS_LABEL, WEEKDAY_LABEL } from "@/data/programs-static";
-import { useLocale } from "@/i18n/client";
+import { currentPathForNext, useMemberHint } from "@/components/members/useMemberHint";
+import { useLocale, useUi } from "@/i18n/client";
 import { localizedHref } from "@/i18n/paths";
 import { SCHEDULE_UI, type ScheduleUi } from "@/i18n/ui-sections/schedule";
 import { trackLead } from "@/lib/analytics";
@@ -95,6 +96,10 @@ export default function BookingRequestForm(props: Props) {
 function BookingFlow({ content, initialService, initialItem, initialDate, initialWaitlist, onReset }: Props & { onReset: () => void }) {
   const locale = useLocale();
   const ui = SCHEDULE_UI[locale].booking;
+  const { membersOnly: account, flow: flowUi } = useUi();
+  // Booking requests need a log-in (owner, 9 Dec 2026; submitLead refuses one without it). Logged out, the last step
+  // asks the visitor to log in instead of showing the contact fields.
+  const member = useMemberHint();
   const [state, formAction, pending] = useActionState(submitLead, INITIAL_LEAD_RESULT);
   const [initial] = useState(() => resolveInitial(content, initialService, initialItem));
   const [step, setStep] = useState<Step>("intro");
@@ -262,8 +267,17 @@ function BookingFlow({ content, initialService, initialItem, initialDate, initia
             </FlowQuestion>
           </div>
 
-          <div hidden={step !== "contact"}>
-            <FlowQuestion headingRef={step === "contact" ? headingRef : null} title={ui.contactTitle} hint={ui.contactHint}
+          {!member && step === "contact" && (
+            <FlowQuestion headingRef={headingRef} title={ui.loginTitle} hint={ui.loginBody}
+              nav={<div className="jf-nav"><button type="button" className="jf-back" onClick={back}><span aria-hidden="true">‹</span> {flowUi.back}</button></div>}>
+              <div className="jf-login">
+                <Link href={`${localizedHref("/account/login", locale)}?next=${encodeURIComponent(currentPathForNext())}`} className="jf-start">{account.login} <span aria-hidden="true">›</span></Link>
+                <Link href={`${localizedHref("/account/signup", locale)}?next=${encodeURIComponent(currentPathForNext())}`} className="jf-login-signup">{account.signup}</Link>
+              </div>
+            </FlowQuestion>
+          )}
+          <div hidden={step !== "contact" || !member}>
+            <FlowQuestion headingRef={step === "contact" && member ? headingRef : null} title={ui.contactTitle} hint={ui.contactHint}
               nav={<FlowNav onBack={back} submitLabel={content.submitLabel} pending={pending} />}>
               {state.status === "error" && state.message && <p className="jf-error" role="alert">{state.message}</p>}
               <div className="jf-fields">

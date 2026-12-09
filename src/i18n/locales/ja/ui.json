@@ -873,5 +873,8 @@
  "The format, level and places of each race.": "各レースの形式、レベル、定員。",
  "Sign up for a race in a minute.": "1分でレースに申し込み。",
  "Your bookings, payments and activity in one account.": "予約、支払い、利用履歴をひとつのアカウントで。",
- "Free to create, and your language and settings are kept.": "作成は無料で、言語と設定が保存されます。"
+ "Free to create, and your language and settings are kept.": "作成は無料で、言語と設定が保存されます。",
+ "Log in first to send a booking request.": "予約リクエストを送るには、先にログインしてください。",
+ "Log in first to send your request.": "リクエストを送るには、先にログインしてください。",
+ "Booking requests come from a member account, so we can confirm them there. Creating an account is free, and you come straight back to this form.": "予約リクエストは会員アカウントから送られるため、アカウント上で確認できます。アカウント作成は無料で、すぐにこのフォームに戻ります。"
 }

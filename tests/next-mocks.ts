@@ -7,6 +7,9 @@ let ip = 1;
 /** A new client IP, so each test has its own rate-limit allowance. */
 export const nextIp = () => { ip += 1; };
 
+// connection() only marks a render as per-request; in a test there is no render to mark.
+vi.mock("next/server", async (importOriginal) => ({ ...(await importOriginal<typeof import("next/server")>()), connection: async () => {} }));
+
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-forwarded-for": `10.0.0.${ip}`, host: "localhost:3001" }),
   cookies: async () => ({

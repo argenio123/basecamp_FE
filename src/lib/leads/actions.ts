@@ -18,11 +18,14 @@ const WINDOW_MS = 10 * 60 * 1000;
 const limiter = createSharedLimiter({ name: "leads", windowMs: WINDOW_MS, perKey: 8, global: 300 });
 
 export async function submitLead(_prev: LeadResult, formData: FormData): Promise<LeadResult> {
-  // Public: requests, inquiries, bookings and sign-ups need no account (only checkout does). Spam is held back by
-  // the honeypot field and the rate limit below.
+  // Inquiries, early-access and newsletter sign-ups need no account. Booking requests (the booking form and race
+  // sign-ups) do (owner, 9 Dec 2026): the form asks a logged-out visitor to log in, and this refuses one that gets
+  // through anyway. Spam is held back by the honeypot field and the rate limit below.
   const m = leadMessages(formData);
   const result = validateLead(formData);
   if (result.ok && result.honeypot) return { status: "success", message: m.success[kindOf(formData)] };
+  const memberId = await currentMemberId();
+  if (kindOf(formData) === "booking" && !memberId) return { status: "error", message: m.loginFirst };
 
   const ip = clientIp(await headers());
   if (await limiter.take(ip)) return { status: "error", message: m.tooMany };
@@ -33,8 +36,7 @@ export async function submitLead(_prev: LeadResult, formData: FormData): Promise
   }
 
   try {
-    // Requests are public, but a logged-in sender is recorded so their account history can trust the free text.
-    const memberId = await currentMemberId();
+    // A logged-in sender is recorded so their account history can trust the free text.
     await addLead({ ...result.lead, ...(memberId ? { memberId } : {}), id: randomUUID(), createdAt: new Date().toISOString(), status: "new", notes: "" });
   } catch {
     return { status: "error", message: m.storeError };
