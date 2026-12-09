@@ -226,7 +226,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 
 .sticky-hero-curtain { position: relative; }
 .home-hero { position: sticky; z-index: 0; top: 0; height: 100vh; height: 100svh; min-height: 650px; color: white; background: var(--ink); display: flex; align-items: flex-end; overflow: hidden; }
-.home-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 60%; }
+:is(.home-hero-video, .home-hero-still) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 60%; }
 .home-hero-shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(21,23,19,.72) 0%, rgba(21,23,19,.2) 58%, rgba(21,23,19,.12)), linear-gradient(0deg, rgba(21,23,19,.62), transparent 50%); }
 .home-hero-content { position: absolute; z-index: 2; right: clamp(20px, 3vw, 60px); bottom: clamp(112px, 11vh, 132px); left: clamp(20px, 3vw, 60px); display: flex; justify-content: center; animation: hero-copy-in .9s .25s cubic-bezier(.22, 1, .36, 1) both; }
 .home-hero-content--animation-reset { animation: none; }
@@ -517,7 +517,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
   .home-offer-price { border-bottom: 1px solid rgba(255,255,255,.13); }
   .site-header--transparent .header-brand { width: 142px; }
   .site-header--transparent .header-brand-logo { width: 142px !important; height: 125px !important; max-width: 142px; max-height: 125px; }
-  .home-hero-video { object-position: 25% center; }
+  :is(.home-hero-video, .home-hero-still) { object-position: 25% center; }
 }
 @media (max-width: 420px) {
   .home-scroll-prompt > div { grid-template-columns: 1fr; }
@@ -543,7 +543,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
   .section { padding-block: 76px; }
   .header-cta { display: none; }
   .home-hero { min-height: 620px; }
-  .home-hero-video { object-position: 20% center; }
+  :is(.home-hero-video, .home-hero-still) { object-position: 20% center; }
   .home-hero-content { right: 18px; bottom: clamp(112px, 18vh, 152px); left: 18px; }
   .button-row { align-items: stretch; flex-direction: column; width: min(310px, 100%); }
   .hero-index span { min-width: 0; padding: 18px 4px; font-size: 8px; letter-spacing: .14em; }
@@ -604,7 +604,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
   .site-header--solid .header-brand { width: 100px; }
   .site-header--solid .header-brand-logo { width: 100px !important; height: 88px !important; max-width: 100px; max-height: 88px; transform: translateY(0); }
   .home-hero { min-height: 580px; }
-  .home-hero-video { object-position: 18% center; }
+  :is(.home-hero-video, .home-hero-still) { object-position: 18% center; }
   .home-hero-content { right: 14px; bottom: 108px; left: 14px; }
   .button-row { gap: 9px; }
   .button-row .button { width: 100%; min-height: 48px; padding-inline: 16px; }
@@ -638,7 +638,7 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 
 @media (max-height: 700px) and (min-width: 761px) {
   .home-hero { min-height: 600px; }
-  .home-hero-video { object-position: center 58%; }
+  :is(.home-hero-video, .home-hero-still) { object-position: center 58%; }
   .home-hero-content { bottom: 86px; }
   .hero-index span { padding-block: 16px; }
 }
@@ -856,7 +856,7 @@ html[data-route] main .page-hero--compact h1 { max-width: 14ch; margin: 0; }
 
 :where(picture, figure, video, img, svg, canvas, iframe) { max-inline-size: 100%; }
 :where(picture, figure, [class$="-media"]) { min-inline-size: 0; }
-:where(.home-hero-video, .page-hero-video) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+:where(.home-hero-video, .home-hero-still, .page-hero-video) { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
 /* Phones and tablets: page hero videos (and their posters) fill the hero edge to edge like the photo heroes, never
    letterboxed; their subjects sit in the middle of the frame, so crop around the centre. */
@@ -866,14 +866,19 @@ html[data-device="tablet"] .page-hero-video {
   object-position: center;
 }
 /* The home video has its words burned into the picture ("TRAIN", "TRANSFORM", "THRIVE" span most of the frame width),
-   so any portrait crop cuts them ("RAI"). Show the whole 16:9 frame on phones/tablets until a vertical edit exists. */
-html[data-device="mobile"] .home-hero-video,
-html[data-device="tablet"] .home-hero-video {
+   so any portrait crop cuts them ("RAI"). Tablets (and wide phones in landscape) show the whole 16:9 frame. */
+html[data-device="mobile"] :is(.home-hero-video, .home-hero-still),
+html[data-device="tablet"] :is(.home-hero-video, .home-hero-still) {
   object-fit: contain;
   object-position: center;
-  background: var(--ink);
 }
-html[data-device="desktop"] .home-hero-video { object-position: center 60%; }
+/* Phones: the still is a true vertical crop (homeHeroPortraitFrame, no burned-in words), so it fills the screen; the
+   athlete sits in the upper half, clear of the copy and the Join button below. No video is loaded on phones. */
+@media (max-width: 600px) {
+  html .home-hero picture .home-hero-still { object-fit: cover; object-position: center top; }
+  .home-hero .home-hero-video { display: none; }
+}
+html[data-device="desktop"] :is(.home-hero-video, .home-hero-still) { object-position: center 60%; }
 
 html[data-device="mobile"] .home-scroll-prompt {
   right: 14px !important;

@@ -68,3 +68,8 @@ export const homeHeroVideo = (width: number, height: number) =>
 /** Lightweight opening frame used while the responsive homepage video is being selected and buffered. */
 export const homeHeroVideoFrame = (width: number, height: number) =>
   `https://res.cloudinary.com/nkk9rbc7/video/upload/so_0,q_auto,w_${width},h_${height},c_scale/NEON.jpg`;
+/** Phone hero still: a vertical (9:16) crop of the same NEON footage, 2 s in (the sled push), cropped around the
+ *  athlete by Cloudinary's automatic gravity. Frame 0 is a blurred close-up and the later frames carry burned-in words
+ *  ("TRAIN"), which a portrait crop would cut, so this frame is the one that reads cleanly in a narrow screen. */
+export const homeHeroPortraitFrame = (width: number, height: number) =>
+  `https://res.cloudinary.com/nkk9rbc7/video/upload/so_2,q_auto,c_fill,g_auto,w_${width},h_${height}/NEON.jpg`;
