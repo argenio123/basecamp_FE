@@ -60,10 +60,11 @@ export default function StayTabs({ stays, labels }: { stays: StayCard[]; labels:
               <li key={o.id} className="mb-stay-option" data-featured={o.featured ? "" : undefined}>
                 <p className="mb-stay-group">{o.group}</p>
                 <h3 className="mb-stay-name">{o.name}</h3>
-                {o.badge && <span className="mb-label">{o.badge}</span>}
+                {/* Every card has the same six parts, so the subgrid lines them up across the row (price-guide.css). */}
+                {o.badge ? <span className="mb-label">{o.badge}</span> : <span className="mb-stay-slot" aria-hidden="true" />}
                 <p className="mb-stay-price"><strong><Money value={o.price} /></strong>{o.unit && <span>{o.unit}</span>}</p>
                 <p className="mb-stay-perday">{o.perDay}</p>
-                {o.href && <Link href={o.href} className="button mb-button-outline mb-stay-buy" aria-label={o.buyLabel}>{labels.buy}</Link>}
+                {o.href ? <Link href={o.href} className="button mb-button-outline mb-stay-buy" aria-label={o.buyLabel}>{labels.buy}</Link> : <span className="mb-stay-slot" aria-hidden="true" />}
               </li>
             ))}
           </ul>
