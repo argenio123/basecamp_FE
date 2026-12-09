@@ -125,7 +125,14 @@ export default function FromPricesGrid({ groups, eyebrow, title, intro, pinFirst
               <h3 id={`mb-px-${c.key}`}>{c.title}</h3>
               {c.availability && c.availability !== "at-launch" && <StatusBadge availability={c.availability} />}
             </div>
-            <p className="mb-px-panel-from"><strong><Money value={c.price} /></strong>{c.unit && <span>{c.unit}</span>}</p>
+            {/* The action sits on the right of the "From" line (9 Dec 2026, owner), above the divider; it wraps below the
+                price when the panel is narrow. */}
+            <div className="mb-px-panel-from">
+              <strong><Money value={c.price} /></strong>{c.unit && <span>{c.unit}</span>}
+              {c.href
+                ? <Link href={c.href} className="mb-px-inquire" aria-label={`${c.ctaLabel} — ${c.title}`}>{c.ctaLabel} <span aria-hidden="true">→</span></Link>
+                : <button type="button" className="mb-px-inquire" aria-haspopup="dialog" aria-label={`${c.ctaLabel} — ${c.title}`} tabIndex={i === active ? undefined : -1} onClick={() => openChooser(i)}>{c.ctaLabel} <span aria-hidden="true">→</span></button>}
+            </div>
             <ul className="mb-px-items">
               {c.items.map((item, n) => (
                 <li key={item.id} data-featured={item.featured ? "" : undefined} style={{ "--n": n } as CSSProperties}>
@@ -136,9 +143,6 @@ export default function FromPricesGrid({ groups, eyebrow, title, intro, pinFirst
               ))}
             </ul>
             {c.note && <p className="mb-px-note">{c.note}</p>}
-            {c.href
-              ? <Link href={c.href} className="mb-px-inquire" aria-label={`${c.ctaLabel} — ${c.title}`}>{c.ctaLabel} <span aria-hidden="true">→</span></Link>
-              : <button type="button" className="mb-px-inquire" aria-haspopup="dialog" aria-label={`${c.ctaLabel} — ${c.title}`} tabIndex={i === active ? undefined : -1} onClick={() => openChooser(i)}>{c.ctaLabel} <span aria-hidden="true">→</span></button>}
           </section>
         ))}
       </div>

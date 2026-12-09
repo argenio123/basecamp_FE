@@ -687,6 +687,9 @@ html main .mb-px-panel-head h3 { margin: 0; color: var(--white); font: 400 clamp
 .mb-px-inquire { display: inline-flex; align-items: center; justify-content: center; gap: 28px; justify-self: start; min-height: 48px; margin-top: 8px; padding: 0 22px; border-radius: 999px; background: var(--signal); color: var(--ink); font: 800 11px/1 var(--font-poppins), sans-serif; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: transform .25s ease, box-shadow .25s ease; }
 .mb-px-inquire:hover, .mb-px-inquire:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(198,244,50,.2); }
 .mb-px-inquire span { display: inline-block; font-size: 15px; transition: transform .25s ease; }
+/* On the right of the "From" line (9 Dec 2026): pushed to the far edge, centred on the price. */
+.mb-px-panel-from .mb-px-inquire { align-self: center; margin: 0 0 0 auto; }
+.mb-px-panel > section.is-active .mb-px-panel-from .mb-px-inquire { animation-delay: .3s; }
 .mb-px-inquire:hover span, .mb-px-inquire:focus-visible span { transform: translateX(4px); }
 button.mb-px-inquire { border: 0; cursor: pointer; }
 /* "Get a Book" item chooser (native <dialog>): pick one item of the category, then go to its checkout. */
