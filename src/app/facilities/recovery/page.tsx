@@ -12,6 +12,7 @@ import { PROPOSED_ACCESS_HOURS, PROPOSED_AGES, PROPOSED_RECOVERY, PROPOSED_SAFET
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
+import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
 
 export const metadata: Metadata = {
   title: "Recovery level",
@@ -52,6 +53,8 @@ export default async function FacilitiesRecoveryPage() {
         <div className="shell"><p>{c.recovery.disclaimer}</p></div>
       </aside>
 
+      {/* Members only (9 Dec 2026, owner): recovery prices need a log-in. */}
+      <MembersOnly kind="prices" preview={safePreview([{ title: t("Single session"), detail: single?.unit }, { title: t("Five-session bundle"), detail: bundle?.unit }, { title: t("Premium membership") }])}>
       <RowsSection
         layout="split"
         id="access-pricing"
@@ -66,6 +69,7 @@ export default async function FacilitiesRecoveryPage() {
           { label: t("How to book"), value: t("Choose Appointment on the booking form and request a recovery slot. Live slot booking opens when operating hours are confirmed.") },
         ]}
       />
+      </MembersOnly>
 
       {/* Safety box (benchmark report: Othership, Cedo): general cautions only. Minimum age and session limits are
           owner decisions, shown as "to be confirmed". */}

@@ -766,7 +766,7 @@
  "Time": "Oras",
  "Entry": "Bayad",
  "Places": "Lugar",
- "Members": "Mga member",
+ "Members": "Miyembro",
  "Non-members": "Bakong member",
  "Free": "Libre",
  "{price} weekend day pass": "{price} weekend day pass",
@@ -853,5 +853,15 @@
  "We couldn't send the email just now. Please try again.": "Dai mi naipadara an email ngonyan. Probaran giraray.",
  "This link has expired or was already used. Ask for a new one.": "Expired na o nagamit na an link na ini. Maghagad nin bago.",
  "We couldn't save your new password just now. Please try again.": "Dai mi na-save an saimong bagong password ngonyan. Probaran giraray.",
- "Site footer": "Footer kan site"
+ "Site footer": "Footer kan site",
+ "Members only": "Para sa mga miyembro sana",
+ "Log in to see the prices.": "Mag-log in tanganing mahiling an mga presyo.",
+ "Membership tier prices are public. Every other price is shown to members: creating an account is free.": "Publiko an presyo kan membership tiers. An iba pang presyo para sa mga miyembro: libre an paggibo nin account.",
+ "Log in to see the timetable.": "Mag-log in tanganing mahiling an timetable.",
+ "The weekly timetable is shown to members: creating an account is free.": "Para sa mga miyembro an semanang timetable: libre an paggibo nin account.",
+ "Log in to see competitions and events.": "Mag-log in tanganing mahiling an mga kompetisyon asin event.",
+ "Race and event details are shown to members: creating an account is free.": "Para sa mga miyembro an detalye kan mga race asin event: libre an paggibo nin account.",
+ "Prices are shown to members.": "Para sa mga miyembro an mga presyo.",
+ "Create a free account": "Maggibo nin libreng account",
+ "What members see": "Mahihiling kan mga miyembro"
 }

@@ -1,6 +1,6 @@
 # BaseCamp CamSur
 
-> A training, recovery and sports-travel venue being built in the Capitol Complex, Pili, Camarines Sur, Philippines. It is not open yet: opening date, opening hours, class times and coaches are still to be announced. Prices on the site are owner-approved published rates in Philippine pesos (PHP); operational details remain TBC. The site is in English, with a Filipino version under /fil.
+> A training, recovery and sports-travel venue being built in the Capitol Complex, Pili, Camarines Sur, Philippines. It is not open yet: opening date, opening hours, class times and coaches are still to be announced. Membership tier prices (Local Basic, Athlete, Premium) are public, owner-approved rates in Philippine pesos (PHP); every other price, the weekly timetable, competitions and events are shown to members after they log in. Operational details remain TBC. The site is in English, with a Filipino version under /fil.
 
 Paths below are relative to the site root. Images marked "Concept render" or "AI-generated image" on the site are not photos of the finished building.
 

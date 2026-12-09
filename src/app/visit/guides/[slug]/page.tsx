@@ -9,10 +9,11 @@ import { alternatesFor } from "@/i18n/paths";
 import { localHref } from "@/i18n/server";
 import { fmt } from "@/i18n/ui";
 import "@/styles/articles.css";
+import MembersOnly, { quotesPrice } from "@/components/members/MembersOnly";
 
 type Params = { slug: string };
 
-export const ensureStatic = "navigation";
+// Not fully static since 9 Dec 2026: sections that quote a price are for members, checked per request (MembersOnly).
 export const instant = false;
 
 export function generateStaticParams(): Params[] {
@@ -50,8 +51,9 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
           {article.sections.map((section) => (
             <section key={section.title} className="ar-section" data-reveal>
               <h3>{section.title}</h3>
-              <p>{section.body}</p>
-              {section.points && section.points.length > 0 && <ul>{section.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+              {quotesPrice([section.body, ...(section.points ?? [])].join(" "))
+                ? <MembersOnly kind="prices" compact><p>{section.body}</p>{section.points && section.points.length > 0 && <ul>{section.points.map((p) => <li key={p}>{p}</li>)}</ul>}</MembersOnly>
+                : <><p>{section.body}</p>{section.points && section.points.length > 0 && <ul>{section.points.map((p) => <li key={p}>{p}</li>)}</ul>}</>}
             </section>
           ))}
           <p className="ar-note">{ui.disclaimer}</p>

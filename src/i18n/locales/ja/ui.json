@@ -853,5 +853,15 @@
  "We couldn't send the email just now. Please try again.": "現在メールを送信できませんでした。もう一度お試しください。",
  "This link has expired or was already used. Ask for a new one.": "このリンクは期限切れか、すでに使用されています。新しいリンクをリクエストしてください。",
  "We couldn't save your new password just now. Please try again.": "現在、新しいパスワードを保存できませんでした。もう一度お試しください。",
- "Site footer": "サイトのフッター"
+ "Site footer": "サイトのフッター",
+ "Members only": "会員限定",
+ "Log in to see the prices.": "ログインすると料金が表示されます。",
+ "Membership tier prices are public. Every other price is shown to members: creating an account is free.": "メンバーシップ各プランの料金は公開しています。そのほかの料金は会員に表示されます。アカウント作成は無料です。",
+ "Log in to see the timetable.": "ログインすると時間割が表示されます。",
+ "The weekly timetable is shown to members: creating an account is free.": "週間の時間割は会員に表示されます。アカウント作成は無料です。",
+ "Log in to see competitions and events.": "ログインすると大会とイベントが表示されます。",
+ "Race and event details are shown to members: creating an account is free.": "レースとイベントの詳細は会員に表示されます。アカウント作成は無料です。",
+ "Prices are shown to members.": "料金は会員に表示されます。",
+ "Create a free account": "無料アカウントを作成",
+ "What members see": "会員に表示される内容"
 }

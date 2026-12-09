@@ -39,7 +39,7 @@ const falseAlarm = (id, node) => FALSE_ALARMS.some((f) => f.id === id && f.targe
 // on a section with a dark background of its own, not only a photo: until the photo paints (slow phones, automated
 // phone screenshots) that background is all there is behind the header. Each class here sets var(--ink) in CSS.
 const DARK_OPENERS = ["page-hero", "home-hero", "pr-editorial-hero", "mb-auth", "jf-page"];
-const OVERLAY_SKIP = ["home-offer-modal"]; // a closed pop-up that comes first in <main> on the home page
+const OVERLAY_SKIP = ["home-offer-modal", "mo-wait"]; // a closed pop-up on the home page; the members-only placeholder
 const OVERLAY_WRAPPERS = ["sticky-hero-curtain"]; // layout-only wrappers around the hero (home page)
 const headerFailures = [];
 const checkOverlayHeader = (document, url) => {
@@ -47,6 +47,7 @@ const checkOverlayHeader = (document, url) => {
   const main = document.getElementById("main-content");
   // Some pages wrap the hero in a plain <div> (layout or Suspense boundary): look through wrappers without a class.
   let first = main?.firstElementChild;
+  while (first && first.tagName === "TEMPLATE") first = first.nextElementSibling; // React streaming markers
   while (first && (OVERLAY_SKIP.some((c) => first.classList.contains(c)) || ((!first.className || OVERLAY_WRAPPERS.some((c) => first.classList.contains(c))) && first.firstElementChild))) {
     first = OVERLAY_SKIP.some((c) => first.classList.contains(c)) ? first.nextElementSibling : first.firstElementChild;
   }

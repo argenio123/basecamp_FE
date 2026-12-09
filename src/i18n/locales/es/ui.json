@@ -853,5 +853,15 @@
  "We couldn't send the email just now. Please try again.": "No pudimos enviar el correo ahora. Vuelve a intentarlo.",
  "This link has expired or was already used. Ask for a new one.": "Este enlace caducó o ya se usó. Pide uno nuevo.",
  "We couldn't save your new password just now. Please try again.": "No pudimos guardar tu nueva contraseña ahora. Vuelve a intentarlo.",
- "Site footer": "Pie de página del sitio"
+ "Site footer": "Pie de página del sitio",
+ "Members only": "Solo para miembros",
+ "Log in to see the prices.": "Inicia sesión para ver los precios.",
+ "Membership tier prices are public. Every other price is shown to members: creating an account is free.": "Los precios de los niveles de membresía son públicos. El resto de los precios se muestran a los miembros: crear una cuenta es gratis.",
+ "Log in to see the timetable.": "Inicia sesión para ver el horario.",
+ "The weekly timetable is shown to members: creating an account is free.": "El horario semanal se muestra a los miembros: crear una cuenta es gratis.",
+ "Log in to see competitions and events.": "Inicia sesión para ver competiciones y eventos.",
+ "Race and event details are shown to members: creating an account is free.": "Los detalles de carreras y eventos se muestran a los miembros: crear una cuenta es gratis.",
+ "Prices are shown to members.": "Los precios se muestran a los miembros.",
+ "Create a free account": "Crear una cuenta gratis",
+ "What members see": "Lo que ven los miembros"
 }

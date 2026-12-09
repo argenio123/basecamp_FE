@@ -10,7 +10,7 @@ const route = localizedRoute("ko", "/visit/guides/*", en);
 export default route.Page;
 export { generateStaticParams } from "@/app/visit/guides/[slug]/page";
 // Segment config is read statically, so it is repeated here rather than re-exported (same values as English).
-export const ensureStatic = "navigation";
+// No ensureStatic since 9 Dec 2026: members-only parts are checked per request (MembersOnly), as in English.
 export const instant = false;
 
 // localizedRoute() builds alternates from its fixed path; this route's canonical/hreflang need the real slug.

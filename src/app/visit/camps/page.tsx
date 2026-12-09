@@ -15,6 +15,7 @@ import { getSiteContent } from "@/content/get";
 import { PROPOSED_CAMPS } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
+import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
 
 // Metadata from the static visit copy in the page's language (getData; /fil/visit/camps reuses this page, src/i18n/README.md).
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +47,8 @@ export default async function CampsPage() {
       <CampWho id="who" eyebrow={CAMPS_WHO.eyebrow} title={CAMPS_WHO.title} intro={CAMPS_WHO.intro} items={CAMPS_WHO.items}
         link={{ href: localHref("/visit/groups"), label: CAMPS_WHO.groupsLabel }} />
 
+      {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
+      <MembersOnly kind="prices" preview={safePreview(visible.map((i) => ({ title: i.name, detail: i.unit })))}>
       {packages.length > 0 && (
         <TileSection id="packages" eyebrow={t("Camp packages · Published rates")} title={t("Pick your camp.")} intro={camps?.intro || undefined} items={packages}>
           <p className="ib-actions"><Link className="sd-ev-go sd-ev-go-fill" href={request}>{t("Send a camp request")}</Link></p>
@@ -54,6 +57,7 @@ export default async function CampsPage() {
 
       <CampCompare id="compare" eyebrow={CAMPS_COMPARE.eyebrow} title={CAMPS_COMPARE.title} intro={CAMPS_COMPARE.intro}
         items={visible} exchangeRate={c.settings.exchangeRate} labels={CAMPS_COMPARE} />
+      </MembersOnly>
 
       <RowsSection id="camp-details" layout="cards" eyebrow={t("Dates and places")} title={t("Proposed first camps.")} intro={t("Dates and places are proposed for the owner's sign-off. Camps are enquiry only: no online deposit.")} pendingLabel={t("Proposed")} rows={[
         { label: t("Weekend camp"), value: t(PROPOSED_CAMPS.weekend), pending: true },

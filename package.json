@@ -12,6 +12,7 @@
     "test": "vitest run",
     "check": "tsc --noEmit -p . && eslint && vitest run",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "check:members-only": "node scripts/check-members-only.mjs",
     "test:watch": "vitest",
     "prepare": "git config core.hooksPath .githooks || true"
   },

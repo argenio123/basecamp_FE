@@ -853,5 +853,15 @@
  "We couldn't send the email just now. Please try again.": "暂时无法发送邮件。请重试。",
  "This link has expired or was already used. Ask for a new one.": "此链接已过期或已被使用。请重新申请。",
  "We couldn't save your new password just now. Please try again.": "暂时无法保存新密码。请重试。",
- "Site footer": "网站页脚"
+ "Site footer": "网站页脚",
+ "Members only": "会员专享",
+ "Log in to see the prices.": "登录后查看价格。",
+ "Membership tier prices are public. Every other price is shown to members: creating an account is free.": "会员等级价格公开展示。其他所有价格仅向会员显示：创建账户免费。",
+ "Log in to see the timetable.": "登录后查看课程表。",
+ "The weekly timetable is shown to members: creating an account is free.": "每周课程表仅向会员显示：创建账户免费。",
+ "Log in to see competitions and events.": "登录后查看比赛和活动。",
+ "Race and event details are shown to members: creating an account is free.": "比赛和活动详情仅向会员显示：创建账户免费。",
+ "Prices are shown to members.": "价格仅向会员显示。",
+ "Create a free account": "创建免费账户",
+ "What members see": "会员可见内容"
 }

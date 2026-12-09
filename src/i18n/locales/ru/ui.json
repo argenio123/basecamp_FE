@@ -766,7 +766,7 @@
  "Time": "Время",
  "Entry": "Участие",
  "Places": "Места",
- "Members": "Участники клуба",
+ "Members": "Участникам",
  "Non-members": "Не участники клуба",
  "Free": "Бесплатно",
  "{price} weekend day pass": "{price}, дневной абонемент выходного дня",
@@ -853,5 +853,15 @@
  "We couldn't send the email just now. Please try again.": "Не удалось отправить письмо. Попробуйте ещё раз.",
  "This link has expired or was already used. Ask for a new one.": "Срок действия ссылки истёк, или она уже использована. Запросите новую.",
  "We couldn't save your new password just now. Please try again.": "Не удалось сохранить новый пароль. Попробуйте ещё раз.",
- "Site footer": "Нижний колонтитул сайта"
+ "Site footer": "Нижний колонтитул сайта",
+ "Members only": "Только для участников",
+ "Log in to see the prices.": "Войдите, чтобы увидеть цены.",
+ "Membership tier prices are public. Every other price is shown to members: creating an account is free.": "Цены уровней членства открыты. Остальные цены видны участникам: создать аккаунт можно бесплатно.",
+ "Log in to see the timetable.": "Войдите, чтобы увидеть расписание.",
+ "The weekly timetable is shown to members: creating an account is free.": "Недельное расписание видно участникам: создать аккаунт можно бесплатно.",
+ "Log in to see competitions and events.": "Войдите, чтобы увидеть соревнования и события.",
+ "Race and event details are shown to members: creating an account is free.": "Подробности забегов и событий видны участникам: создать аккаунт можно бесплатно.",
+ "Prices are shown to members.": "Цены видны участникам.",
+ "Create a free account": "Создать бесплатный аккаунт",
+ "What members see": "Что видят участники"
 }

@@ -1,5 +1,6 @@
 import { getSiteContent } from "@/content/get";
 import { directionsUrl, POSITIONING_LINE, POSTAL_ADDRESS, SITE_NAME, siteUrl, TAGLINE } from "@/data/brand";
+import { groupsFor } from "@/components/membership/pricing";
 
 /** Renders one JSON-LD block. "<" is escaped so content can never close the script tag. */
 export function JsonLdScript({ data }: { data: Record<string, unknown> }) {
@@ -19,8 +20,9 @@ export default async function JsonLd() {
   // Root layout: English explicitly (the request locale belongs to the page).
   const { settings, pricing } = await getSiteContent("en");
   const url = siteUrl();
-  // Price range across every visible, priced item that is actually offered (not "planned"), e.g. "₱350–₱45,000".
-  const prices = pricing.groups.flatMap((g) => g.items).filter((i) => i.visible && i.availability !== "planned" && i.price && i.price.min > 0)
+  // Price range of the membership tiers only, e.g. "₱2,500–₱7,500": since 9 Dec 2026 they are the only public prices
+  // (every other price is for members, MembersOnly.tsx), so nothing else is given to search engines.
+  const prices = groupsFor(pricing.groups, "overview").flatMap((g) => g.items).filter((i) => i.visible && i.availability !== "planned" && i.price && i.price.min > 0)
     .flatMap((i) => [i.price!.min, i.price!.max ?? i.price!.min]);
   const data = {
     "@context": "https://schema.org",

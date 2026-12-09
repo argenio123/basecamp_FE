@@ -9,6 +9,7 @@ import { getSiteContent } from "@/content/get";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
 import { paymentsLive } from "@/lib/payments/status";
+import MembersOnly, { quotesPrice } from "@/components/members/MembersOnly";
 
 const PATH = "/about/faq";
 
@@ -62,7 +63,7 @@ export default async function MembershipFaqPage() {
       glance={{ summary: t("Packs and passes.\nThe founding offer.\nThe member platform."), statement: true }}
       cta={<CtaBand eyebrow={t("Still unsure?")} title={t("Ask us anything.")} body={t("Send a question and the BaseCamp CamSur team will reply.")} label={t("Contact us")} href="/contact" />}
     >
-      {faq.length > 0 && <JsonLdScript data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />}
+      {faq.length > 0 && <JsonLdScript data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.filter((f) => !quotesPrice(`${f.question} ${f.answer}`)).map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />}
       {faq.length > 0 && (
         <section id="faq" className="section sd-ev">
           <div className="shell">
@@ -79,7 +80,7 @@ export default async function MembershipFaqPage() {
                       <li key={f.id} style={{ "--i": i } as CSSProperties}>
                         <details className="fq-item">
                           <summary><span className="fq-q">{f.question}</span><i aria-hidden="true" /></summary>
-                          <p>{f.answer}</p>
+                          {quotesPrice(f.answer) ? <MembersOnly kind="prices" compact><p>{f.answer}</p></MembersOnly> : <p>{f.answer}</p>}
                         </details>
                       </li>
                     );

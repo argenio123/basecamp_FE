@@ -12,10 +12,11 @@ import { fmt } from "@/i18n/ui";
 import { RACE_UI } from "@/i18n/ui-sections/races";
 import { pesoLabel } from "@/lib/bookings/types";
 import "@/styles/race-pages.css";
+import MembersOnly, { safePreview, withoutPrices } from "@/components/members/MembersOnly";
 
 type Params = { slug: string };
 
-export const ensureStatic = "navigation";
+// Not fully static since 9 Dec 2026: the race details are for members, checked per request (MembersOnly).
 export const instant = false;
 
 export function generateStaticParams(): Params[] {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const found = await load(slug);
   if (!found) return { title: RACE_UI[getLocale()].page.eyebrow };
-  return { title: found.event.title, description: found.event.description, alternates: alternatesFor(`/schedule/events/${slug}`) };
+  return { title: found.event.title, description: withoutPrices(found.event.description), alternates: alternatesFor(`/schedule/events/${slug}`) };
 }
 
 const at = (iso: string, hhmm: string) => {
@@ -84,9 +85,11 @@ export default async function RacePage({ params }: { params: Promise<Params> }) 
 
   return (
     <>
-      <PageHero variant="compact" eyebrow={p.eyebrow} title={event.title} intro={event.description}
+      <PageHero variant="compact" eyebrow={p.eyebrow} title={event.title} intro={withoutPrices(event.description)}
         image="/images/schedule/generated/gym-competition-night.webp" imageAlt={event.title} />
 
+      {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
+      <MembersOnly kind="events" preview={safePreview([...facts.map((f) => ({ title: f.label })), { title: p.includedTitle }, { title: p.nextDates }])}>
       <section className="section rc-facts" aria-labelledby="rc-facts-title">
         <div className="shell">
           <div className="rc-head" data-reveal>
@@ -137,6 +140,7 @@ export default async function RacePage({ params }: { params: Promise<Params> }) 
           <RaceSignupForm slug={race.slug} titleEn={titleEn} dates={dates} start={race.start} team={race.team ? { min: race.team.min, max: race.team.max } : undefined} />
         </div>
       </section>
+      </MembersOnly>
     </>
   );
 }

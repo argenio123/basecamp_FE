@@ -7,6 +7,7 @@ import { getSiteContent } from "@/content/get";
 import { CADENCE_ORDER } from "@/content/labels";
 import { alternatesFor } from "@/i18n/paths";
 import { getUi, t } from "@/i18n/server";
+import MembersOnly, { safePreview } from "@/components/members/MembersOnly";
 
 export const metadata: Metadata = {
   title: "Competitions & events",
@@ -29,6 +30,8 @@ export default async function ScheduleEventsPage() {
       glance={{ summary: t("Race the floor.\nChase your best.\nEvents start when we open."), statement: true }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
     >
+      {/* Members only (9 Dec 2026, owner): logged-out visitors see a log-in panel instead */}
+      <MembersOnly kind="events" preview={safePreview([...weekly.map((e) => ({ title: e.title })), ...s.events.map((e) => ({ title: e.title }))])}>
       <section className="section sd-ev" id="competition">
         <div className="shell">
           <div className="sd-tt-head sd-tt-head-light" data-reveal>
@@ -57,6 +60,7 @@ export default async function ScheduleEventsPage() {
         </div>
       </section>
 
+      </MembersOnly>
     </DetailTemplate>
   );
 }

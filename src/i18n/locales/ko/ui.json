@@ -853,5 +853,15 @@
  "We couldn't send the email just now. Please try again.": "지금은 이메일을 보낼 수 없습니다. 다시 시도해 주세요.",
  "This link has expired or was already used. Ask for a new one.": "이 링크는 만료되었거나 이미 사용되었습니다. 새 링크를 요청하세요.",
  "We couldn't save your new password just now. Please try again.": "지금은 새 비밀번호를 저장할 수 없습니다. 다시 시도해 주세요.",
- "Site footer": "사이트 하단"
+ "Site footer": "사이트 하단",
+ "Members only": "회원 전용",
+ "Log in to see the prices.": "로그인하면 가격을 볼 수 있습니다.",
+ "Membership tier prices are public. Every other price is shown to members: creating an account is free.": "멤버십 등급 가격은 공개되어 있습니다. 그 밖의 모든 가격은 회원에게 표시됩니다. 계정 만들기는 무료입니다.",
+ "Log in to see the timetable.": "로그인하면 시간표를 볼 수 있습니다.",
+ "The weekly timetable is shown to members: creating an account is free.": "주간 시간표는 회원에게 표시됩니다. 계정 만들기는 무료입니다.",
+ "Log in to see competitions and events.": "로그인하면 대회와 이벤트를 볼 수 있습니다.",
+ "Race and event details are shown to members: creating an account is free.": "레이스와 이벤트 세부 정보는 회원에게 표시됩니다. 계정 만들기는 무료입니다.",
+ "Prices are shown to members.": "가격은 회원에게 표시됩니다.",
+ "Create a free account": "무료 계정 만들기",
+ "What members see": "회원이 볼 수 있는 내용"
 }
